@@ -48,19 +48,17 @@ Run python -B tests/content-audit.py with Python 3.10+ and Node from the project
 
 GitHub Actions runs on pull requests to main and pushes to main. The Verify lessons and site job checks examples, types, internal references, a production preview in Chrome, mobile layouts and a project subpath build. Run npm run verify locally for the type, build and link checks.
 
-The intended delivery path is Vercel’s Git integration. Once connected, Vercel can create branch previews and deploy main to production. Vercel runs npm run verify as a build gate. GitHub CI runs separately. To require the full suite before merging, configure a main branch ruleset requiring pull requests and the Verify lessons and site status check. Review untrusted contributions before approving preview builds.
+### Vercel production releases
 
-## Hosting
+Production delivery is **off by default**. The workflow requires a push to main in Mohamedh0/Tech-Hub, a successful verify job for that commit and the repository Actions variable `VERCEL_PRODUCTION_ENABLED` set to `true`. Pull requests and manual CI runs only verify changes. Leave the variable unset to keep production paused. Set it under Settings → Secrets and variables → Actions → Variables only when ready. Changing the variable alone starts no run. Use a new push or merge to main for a release.
 
-The site is static. Both targets use Node 24, the committed npm lockfile and the dist directory. Keep the repository root at the folder containing package.json. No secrets, backend or account system are required. Leave SITE_BASE unset for root hosting.
+The release job uses the production environment and three Actions secrets, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` and `VERCEL_TOKEN`. It builds the tested commit using the pinned CLI, checks the output, confirms the branch tip and uploads the prebuilt site. Keep the Vercel project disconnected from Git. Automatic Git deployments are disabled in vercel.json. Avoid manual Vercel deployments and deploy hooks because they can bypass GitHub checks.
 
-### Vercel
+When adding new checks, run them inside verify or explicitly require all new jobs in the release job's needs list. Protect main with required pull requests and the Verify lessons and site status check. Review workflow changes before merging.
 
-When ready, import the repository as an Astro project. The included vercel.json selects npm ci and runs type checks, the production build and the internal link check. Leave the dashboard build overrides unset. Avoid an SPA fallback because each route has its own HTML file and missing routes should return 404. Connecting a Git repository can start deployments automatically.
+### Local hosting checks
 
-### GitHub Pages
-
-Keep .github/workflows/pages.yml when copying the project. After choosing GitHub Actions as the Pages source, manually run the Publish Tech Hub to Pages workflow from the default branch when ready to go live. This workflow has no push trigger. It obtains the base path from the Pages configuration, builds the project and uploads only dist.
+Use Node 24 and npm. The build output is dist. Leave SITE_BASE unset for Vercel. The former manual GitHub Pages workflow is preserved as [an inactive example](docs/pages.yml.example) so it cannot independently publish the site.
 
 To reproduce project hosting locally in PowerShell, use a second terminal with the same environment for browser tests.
 

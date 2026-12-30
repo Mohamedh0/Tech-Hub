@@ -51,3 +51,59 @@ jobs:
         env:
           SITE_BASE: /Tech-Hub/
         run: npm run build && npm run test:dist
+
+  deploy:
+    name: Release verified commit to Vercel
+    needs: [verify]
+    if: >-
+      success() &&
+      needs.verify.result == 'success' &&
+      github.repository == 'Mohamedh0/Tech-Hub' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      vars.VERCEL_PRODUCTION_ENABLED == 'true'
+    environment: production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install pinned Vercel CLI
+        run: npm install --global vercel@69.11.1 --no-fund --no-audit
+      - name: Retrieve production settings
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          set -euo pipefail
+          : "${VERCEL_TOKEN:?Missing VERCEL_TOKEN}" "${VERCEL_ORG_ID:?Missing VERCEL_ORG_ID}" "${VERCEL_PROJECT_ID:?Missing VERCEL_PROJECT_ID}"
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+      - name: Build and check the production output
+        run: |
+          set -euo pipefail
+          vercel build --prod
+          test -s .vercel/output/config.json
+          test -s .vercel/output/static/index.html
+          test -s .vercel/output/static/404.html
+          test -s .vercel/output/static/runtime/vendor/mermaid-11.17.2/dist/mermaid.min.js
+      - name: Confirm this is still the latest commit on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+          test "$latest" = "$GITHUB_SHA" || { echo "The branch has moved. Stopping this release."; exit 1; }
+      - name: Publish prebuilt output
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"

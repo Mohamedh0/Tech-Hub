@@ -21,5 +21,29 @@
   ],
   "git": {
     "deploymentEnabled": false
-  }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "tech-hub-five-brown\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://techhubacademy.vercel.app/",
+      "permanent": false
+    },
+    {
+      "source": "/:path((?!learning(?:/|$)|_astro/|runtime/|downloads/|search[.]json$|visuals[.]js$).+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "tech-hub-five-brown\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://techhubacademy.vercel.app/:path",
+      "permanent": false
+    }
+  ]
 }

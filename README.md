@@ -7,7 +7,7 @@ Tech Hub is a free, self-paced learning site with 276 lessons and articles. Expl
 
 Read a worked example, change a visualization and try an exercise in the browser. No account is required. Notes and bookmarks stay in your browser.
 
-[Contribute](CONTRIBUTING.md) · [Report a bug or lesson correction](https://github.com/Mohamedh0/Tech-Hub/issues/new/choose) · [Security](SECURITY.md)
+[Visit Tech Hub](https://techhubacademy.vercel.app/) · [Contribute](CONTRIBUTING.md) · [Report a bug or lesson correction](https://github.com/Mohamedh0/Tech-Hub/issues/new/choose) · [Security](SECURITY.md)
 
 ## Architecture
 

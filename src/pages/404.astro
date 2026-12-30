@@ -1,0 +1,20 @@
+---
+import Shell from '../layouts/Shell.astro';
+import { base } from '../lib/catalog';
+---
+
+<Shell title="Page not found" description="Find the course or article you were looking for.">
+  <section style="padding: 12vh 1.5rem; text-align: center;">
+    <p>404</p>
+    <h1 style="font-size:clamp(2rem, 5vw, 3.5rem);font-weight:700;">Page not found</h1>
+    <p style="margin:1rem auto 2rem">
+      Try searching for the lesson by title or browse the courses.
+    </p>
+    <a class="secondary" href={base + '#courses'}>
+      Browse courses
+    </a>
+    <a class="secondary" href={base + 'library/'}>
+      Open library
+    </a>
+  </section>
+</Shell>

@@ -1,0 +1,12 @@
+node_modules
+.astro
+.assets
+.generated
+dist
+.git
+.github
+.env*
+*.log
+empty
+log.txt
+tasks.txt

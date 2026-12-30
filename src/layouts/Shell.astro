@@ -1,0 +1,192 @@
+---
+import { Search, Moon, Sun, Menu, X, BookOpen } from 'lucide-react';
+import { base } from '../lib/catalog';
+import '../styles/theme.css';
+import '../styles/tools.css';
+import '../styles/sections.css';
+const { title, description } = Astro.props;
+const links = [
+  ['Courses', base + '#courses'],
+  ['Roadmaps', base + 'roadmaps/'],
+  ['Library', base + 'library/'],
+  ['Labs', base + 'labs/'],
+  ['Practice', base + 'practice/'],
+  ['Senior Advice', base + 'advice/'],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Tech Hub</title>
+    <meta name="description" content={description} />
+    <script is:inline>
+      try {
+        document.documentElement.classList.toggle(
+          'dark',
+          (localStorage.getItem('th_studio_theme') ||
+            (localStorage.getItem('th_v4_dark') === '1' ? 'dark' : 'light')) === 'dark',
+        );
+      } catch {}
+    </script>
+  </head>
+  <body data-base={base}>
+    <a href="#content" class="skip">
+      Skip to content
+    </a>
+    <header class="top">
+      <div class="wrap flex items-center">
+        <a class="logo flex items-center" href={base} aria-label="Tech Hub home">
+          <svg width="37" height="36" viewBox="0 0 40 36" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="m1 10 18-9 19 9-19 9zM1 16l4-2 14 7 15-7 4 2-19 10zM1 23l4-2 14 7 15-7 4 2-19 11z"
+            />
+          </svg>
+          Tech Hub
+        </a>
+        <nav id="mainnav">
+          {links.map(([n, u]) => (
+            <a href={u} aria-current={Astro.url.pathname.startsWith(u) ? 'page' : undefined}>
+              {n}
+            </a>
+          ))}
+        </nav>
+        <div class="actions ml-auto flex items-center">
+          <button class="searchbtn" data-open="search" aria-label="Search lessons">
+            <Search size={17} />
+            <span>Search</span>
+            <kbd>/</kbd>
+          </button>
+          <button class="icon" id="theme" aria-label="Switch color theme">
+            <Moon size={20} />
+            <Sun size={20} />
+          </button>
+          <a class="my" href={base + 'learning/'} aria-label="Notes and bookmarks">
+            <BookOpen size={18} />
+            <span>Notes and bookmarks</span>
+          </a>
+          <button
+            class="icon menu"
+            aria-controls="mainnav"
+            aria-expanded="false"
+            aria-label="Navigation"
+          >
+            <Menu size={22} />
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap flex items-center flex-wrap gap-5">
+        <strong>Tech Hub</strong>
+        <span>Free learning for everyone.</span>
+        <a class="ml-auto" href={base + 'departments/'}>
+          Departments
+        </a>
+        <a href={base + 'career/'}>Career</a>
+        <a href={base + 'advice/'}>Senior Advice</a>
+      </div>
+    </footer>
+    <dialog id="search">
+      <div class="row">
+        <h2>Search Tech Hub</h2>
+        <button class="icon" data-close aria-label="Close">
+          <X />
+        </button>
+      </div>
+      <input
+        id="query"
+        aria-label="Search courses, lessons and articles"
+        placeholder="Search courses, lessons and articles…"
+        autocomplete="off"
+      />
+      <div id="hits"></div>
+    </dialog>
+
+    <script>
+      const root = document.body.dataset.base!;
+      const find = <T extends HTMLElement = HTMLElement>(s: string) =>
+        document.querySelector<T>(s)!;
+      const menu = find('.menu');
+      menu.onclick = () =>
+        menu.setAttribute('aria-expanded', String(find('#mainnav').classList.toggle('open')));
+      find('#mainnav').onclick = () => {
+        find('#mainnav').classList.remove('open');
+        menu.setAttribute('aria-expanded', 'false');
+      };
+      find('#theme').onclick = () => {
+        const dark = document.documentElement.classList.toggle('dark');
+        try {
+          localStorage.setItem('th_studio_theme', dark ? 'dark' : 'light');
+        } catch {}
+      };
+      type Hit = { topic: string; title: string; path: string };
+      let index: Hit[] = [];
+      const query = find<HTMLInputElement>('#query');
+      function render(list: Hit[], target: HTMLElement, empty: string) {
+        target.replaceChildren();
+        if (!list.length) target.textContent = empty;
+        for (const item of list) {
+          const a = document.createElement('a'),
+            small = document.createElement('small');
+          a.href = root + item.path;
+          a.textContent = item.title;
+          small.textContent = item.topic;
+          a.append(small);
+          target.append(a);
+        }
+      }
+      function search() {
+        const text = query.value.toLowerCase().trim();
+        render(
+          index.filter((i) => (i.title + ' ' + i.topic).toLowerCase().includes(text)).slice(0, 24),
+          find('#hits'),
+          'No results. Try a different term.',
+        );
+      }
+      query.oninput = search;
+      query.onkeydown = (e) => {
+        if (e.key === 'Enter') find<HTMLAnchorElement>('#hits a')?.click();
+      };
+      async function show(name: string) {
+        const modal = find<HTMLDialogElement>('#' + name);
+        modal.showModal();
+        if (name === 'search') {
+          query.value = '';
+          query.focus();
+        }
+        if (!index.length) {
+          try {
+            index = await fetch(root + 'search.json').then((r) => r.json());
+          } catch {
+            find(name === 'search' ? '#hits' : '#saved').textContent = 'Could not load lessons.';
+            return;
+          }
+        }
+        search();
+      }
+      document
+        .querySelectorAll<HTMLElement>('[data-open]')
+        .forEach((b) => (b.onclick = () => show(b.dataset.open!)));
+      document
+        .querySelectorAll<HTMLElement>('[data-close]')
+        .forEach((b) => (b.onclick = () => b.closest('dialog')?.close()));
+      document.addEventListener('keydown', (e) => {
+        if (
+          e.key === '/' &&
+          !document.querySelector('dialog[open]') &&
+          !/INPUT|TEXTAREA/.test((e.target as HTMLElement).tagName)
+        ) {
+          e.preventDefault();
+          show('search');
+        }
+      });
+    </script>
+  </body>
+</html>

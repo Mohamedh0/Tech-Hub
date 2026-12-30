@@ -1,0 +1,80 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import { labs } from '../../lib/sections';
+import { base } from '../../lib/catalog';
+import { ChevronLeft, RotateCcw } from 'lucide-react';
+export function getStaticPaths() {
+  return labs.map((l) => ({ params: { lab: l.id }, props: { l } }));
+}
+const { l } = Astro.props;
+---
+
+<Shell title={l.title} description={l.text}>
+  <link rel="stylesheet" href={base + 'runtime/styles/labs.css'} />
+  <div class="wrap zone">
+    <div class="row mb-6">
+      <a class="quiet" href={base + 'labs/'}>
+        <ChevronLeft size={17} />
+        All labs
+      </a>
+      <button id="reset-lab" class="secondary">
+        <RotateCcw size={16} />
+        Reset
+      </button>
+    </div>
+    <h1>{l.title}</h1>
+    <div class="challenge">
+      <strong>Try this</strong> {l.task}
+    </div>
+    <div class="simulator" data-lab={l.id} id="simulation"></div>
+  </div>
+</Shell>
+<script>
+  const stage = document.getElementById('simulation')!,
+    id = stage.dataset.lab!;
+  document.getElementById('reset-lab')!.onclick = () => location.reload();
+  const win = window as any;
+  win.TechHub = { labs: {} };
+  const load = (file: string) =>
+    new Promise<void>((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = document.body.dataset.base + 'runtime/js/' + file + '.js';
+      s.onload = () => resolve();
+      s.onerror = () => reject(Error('Lab unavailable'));
+      document.head.appendChild(s);
+    });
+  function labels() {
+    stage.querySelectorAll<HTMLInputElement>('input,select').forEach((el) => {
+      if (!el.getAttribute('aria-label'))
+        el.setAttribute(
+          'aria-label',
+          el.parentElement?.querySelector('label')?.textContent || el.id,
+        );
+    });
+    stage.querySelectorAll<SVGElement>('[data-tok],[data-node]').forEach((el) => {
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        }
+      };
+    });
+  }
+  Promise.all([load('markdown'), load('labs/' + id)])
+    .then(() => {
+      const lab = win.TechHub.labs[id](win.TechMD);
+      lab.render(stage);
+      labels();
+      const observer = new MutationObserver(labels);
+      observer.observe(stage, { childList: true, subtree: true });
+      addEventListener('pagehide', () => {
+        observer.disconnect();
+        lab.stop?.();
+      });
+    })
+    .catch(() => {
+      stage.textContent = 'Unable to load this simulator. Reload to retry.';
+    });
+</script>

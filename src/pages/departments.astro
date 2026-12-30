@@ -1,0 +1,58 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import { articles, departments } from '../../.generated/catalog.json';
+import { base } from '../lib/catalog';
+import { ArrowRight } from 'lucide-react';
+---
+
+<ToolPage
+  title="Departments"
+  kind="library"
+  label="Library directory"
+  subtitle="Find a subject, check its prerequisites and open the article you want to study."
+>
+  <div class="tool-grid">
+    {departments.map((d) => (
+      <details class="tool-fold" id={d.id}>
+        <summary>
+          <span>
+            <small>{d.short}</small>
+            {d.name}
+          </span>
+          <span data-count></span>
+        </summary>
+        <p>{d.desc}</p>
+        <p>
+          <strong>Prerequisites</strong> · {d.prereqs}
+        </p>
+        <p>{d.coverageNote}</p>
+        {articles
+          .filter((a) => a.deptId === d.id)
+          .map((a) => (
+            <a class="line" data-article={a.id} href={base + 'library/' + a.id + '/'}>
+              {a.short}
+              <ArrowRight size={16} />
+            </a>
+          ))}
+        <a class="quiet" href={base + 'library/?dept=' + d.id}>
+          Filter library →
+        </a>
+      </details>
+    ))}
+  </div>
+</ToolPage>
+<script>
+  function show() {
+    for (const d of document.querySelectorAll<HTMLDetailsElement>('.tool-fold')) {
+      d.querySelector('[data-count]')!.textContent =
+        d.querySelectorAll('[data-article]').length + ' articles';
+      if (location.hash === '#' + d.id) {
+        d.open = true;
+        d.scrollIntoView();
+      }
+    }
+  }
+  show();
+  addEventListener('hashchange', show);
+  addEventListener('pageshow', show);
+</script>

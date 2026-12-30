@@ -1,0 +1,22 @@
+---
+import { base } from '../lib/catalog';
+import { Layers, CodeXml, Briefcase, LibraryBig } from 'lucide-react';
+const tools = [
+  ['flashcards', 'Flashcards', Layers],
+  ['patterns', 'Coding patterns', CodeXml],
+  ['career', 'Career', Briefcase],
+  ['departments', 'Departments', LibraryBig],
+] as const;
+---
+
+<nav class="study-links" aria-label="Study tools">
+  {tools.map(([key, name, Icon]) => (
+    <a
+      aria-current={Astro.url.pathname.endsWith('/' + key + '/') ? 'page' : undefined}
+      href={base + key + '/'}
+    >
+      <Icon size={17} />
+      {name}
+    </a>
+  ))}
+</nav>

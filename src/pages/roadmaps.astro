@@ -1,0 +1,149 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Section from '../components/Section.astro';
+import data from '../../.generated/catalog.json';
+import { base } from '../lib/catalog';
+import { pathTitles, pathBlurbs } from '../lib/sections';
+import {
+  BrainCircuit,
+  Network,
+  BriefcaseBusiness,
+  ArrowRight,
+  ChevronRight,
+  Clock,
+  BookOpen,
+} from 'lucide-react';
+const { paths, articles, phases, guides } = data;
+const icons = [BrainCircuit, Network, BriefcaseBusiness];
+---
+
+<Shell title="Roadmaps" description="Plan your next learning sequence.">
+  <Section
+    kind="roadmaps"
+    label="Learning paths"
+    title="Roadmaps"
+    subtitle="Choose a goal and follow the steps at your own pace. Each path connects topics in the library."
+  />
+  <div class="wrap zone">
+    <div class="route-grid">
+      <div class="route-menu">
+        <h2>Choose a path</h2>
+        {paths.map((p, i) => {
+          const Icon = icons[i];
+          return (
+            <a class="pick" href={'#' + p.id} data-pick={p.id}>
+              <span class="badgeicon">
+                <Icon size={22} />
+              </span>
+              <span>
+                {pathTitles[i]}
+                <small>
+                  {p.steps.length} steps · {p.duration}
+                </small>
+              </span>
+              <ChevronRight size={16} />
+            </a>
+          );
+        })}
+        <a class="quiet" href="#reading">
+          <BookOpen size={17} />
+          Browse reading sequences
+        </a>
+      </div>
+      {paths.map((p, i) => {
+        const ids = articles
+          .filter((a) => p.steps.some((s) => s.dept === a.deptId))
+          .map((a) => a.id);
+        return (
+          <section class="route" data-route={p.id} hidden={i !== 0}>
+            <div class="route-intro">
+              <div class="eyebrow">
+                <Clock size={16} />
+                {p.duration} · {ids.length} articles
+              </div>
+              <h2>{pathTitles[i]}</h2>
+              <p>{pathBlurbs[i]}</p>
+            </div>
+            {p.steps.map((s, j) => {
+              const list = articles.filter((a) => a.deptId === s.dept);
+              return (
+                <details class="step" open={j === 0}>
+                  <summary>
+                    <b>{j + 1}</b>
+                    <span>
+                      {s.label.replace(/^\d+\.\s*/, '')}
+                      <small>{list.length} articles</small>
+                    </span>
+                    <ChevronRight size={18} />
+                  </summary>
+                  <div>
+                    {list.map((a) => (
+                      <a class="line" data-article={a.id} href={base + 'library/' + a.id + '/'}>
+                        {a.short}
+                        <ArrowRight size={15} />
+                      </a>
+                    ))}
+                  </div>
+                </details>
+              );
+            })}
+            <details class="subtle">
+              <summary>About this path</summary>
+              <p>{p.title}</p>
+              <p>{p.desc}</p>
+            </details>
+          </section>
+        );
+      })}
+    </div>
+    <section id="reading">
+      <h2>Guided reading</h2>
+      <p>Start with a worked example and check your understanding.</p>
+      <div class="guide-grid">
+        {guides.map((g) => (
+          <details class="subtle">
+            <summary>
+              {g.name} · {g.items.length}
+            </summary>
+            {g.items.map((a) => (
+              <a data-guide={a.id} class="line" href={base + 'library/' + a.id + '/#guided'}>
+                {a.title}
+              </a>
+            ))}
+          </details>
+        ))}
+      </div>
+      <h2>All reading sequences</h2>
+      <p>Work through the original {phases.length} phases in order, or choose a topic.</p>
+      <div class="guide-grid">
+        {phases.map((g, i) => (
+          <details class="subtle">
+            <summary>
+              {i + 1}. {g.name}
+            </summary>
+            {g.ids.map((id) => (
+              <a data-article={id} class="line" href={base + 'library/' + id + '/'}>
+                {articles.find((a) => a.id === id)?.short}
+              </a>
+            ))}
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</Shell>
+<script>
+  function refresh() {
+    const paths = [...document.querySelectorAll<HTMLElement>('[data-route]')];
+    const id =
+      paths.find((p) => p.dataset.route === location.hash.slice(1))?.dataset.route ||
+      paths[0].dataset.route;
+    paths.forEach((p) => (p.hidden = p.dataset.route !== id));
+    document
+      .querySelectorAll<HTMLElement>('[data-pick]')
+      .forEach((a) => a.setAttribute('aria-current', String(a.dataset.pick === id)));
+  }
+  refresh();
+  addEventListener('pageshow', refresh);
+  addEventListener('hashchange', refresh);
+</script>

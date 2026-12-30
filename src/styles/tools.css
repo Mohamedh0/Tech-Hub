@@ -1,0 +1,275 @@
+.study-links,
+.career-nav,
+.pattern-tools,
+.study-deck .row,
+.challenge-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.study-links {
+  margin-bottom: 30px;
+  gap: 6px;
+  border-bottom: 1px solid var(--stroke);
+  padding-bottom: 14px;
+}
+.study-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 11px 15px;
+  border-radius: 10px;
+}
+.study-links a:hover,
+.study-links a[aria-current] {
+  background: var(--wash);
+  color: var(--blue);
+}
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.toolbox .tool-card,
+.tool-fold,
+.study-deck,
+.check-list {
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  padding: 24px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.toolbox .tool-card {
+  display: block;
+}
+.toolbox a.tool-card:hover,
+.tool-fold[open] {
+  border-color: var(--blue);
+}
+.toolbox a.tool-card:hover {
+  background: var(--wash);
+  transform: translateY(-2px);
+}
+.toolbox .tool-card svg,
+.toolbox small,
+.toolbox .quiet,
+.toolbox a:hover {
+  color: var(--blue);
+}
+.toolbox h2,
+.toolbox h3 {
+  margin: 14px 0 10px;
+  letter-spacing: -0.035em;
+}
+.toolbox h2 {
+  font-size: 25px;
+}
+.toolbox h3 {
+  font-size: 19px;
+}
+.toolbox p,
+.study-copy {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 15px;
+  margin: 10px 0;
+}
+.toolbox select,
+.pattern-tools input,
+.toolbox textarea,
+.challenge-form input {
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--paper);
+  min-width: 0;
+  max-width: 100%;
+  font-size: 15px;
+}
+.toolbox textarea {
+  width: 100%;
+}
+.toolbox input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--blue);
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.toolbox label,
+.toolbox small,
+.toolbox b,
+.tool-fold [data-count] {
+  font-size: 14px;
+  font-weight: 600;
+}
+.toolbox small {
+  display: block;
+  margin: 3px 0;
+}
+.study-deck {
+  max-width: 850px;
+  margin: auto;
+}
+#flip {
+  padding: 30px;
+  width: 100%;
+  min-height: 300px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 22px 0;
+  background: var(--wash);
+  border: 1px solid var(--stroke);
+}
+#flip strong {
+  display: block;
+  font: 700 clamp(21px, 2vw, 30px)/1.4 var(--heading);
+  letter-spacing: -0.03em;
+  margin: 20px auto;
+}
+.answer {
+  line-height: 1.8;
+  white-space: pre-line;
+  display: block;
+}
+#cue,
+.key-help {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 18px;
+  text-align: center;
+}
+.deck-controls {
+  justify-content: center;
+}
+.pattern-tools input {
+  flex: 1;
+  min-width: 175px;
+}
+.pattern-tools,
+.career-nav {
+  margin: 16px 0 24px;
+}
+.tool-fold {
+  margin: 14px 0;
+  padding: 0 22px 16px;
+}
+.tool-grid .tool-fold {
+  margin: 0;
+}
+.tool-fold > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 20px 0;
+}
+.tool-fold:not([open]) {
+  padding-bottom: 0;
+}
+.tool-fold summary svg {
+  flex-shrink: 0;
+}
+.tool-fold[open] > summary svg {
+  transform: rotate(180deg);
+}
+.tool-fold [data-count] {
+  white-space: nowrap;
+  color: var(--muted);
+}
+.toolbox pre,
+.walk pre {
+  max-width: 100%;
+  overflow: auto;
+  background: #101c36;
+  color: #e6edff;
+  font: 14px/1.75 var(--mono);
+  padding: 18px;
+  border-radius: 12px;
+  margin: 14px 0;
+}
+.problem,
+.check-list label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+}
+.problem:not(:last-child),
+.check-list label + label {
+  border-bottom: 1px solid var(--stroke);
+}
+.problem a {
+  font-weight: 600;
+  flex: 1;
+}
+.problem small {
+  color: var(--muted);
+}
+.check-list {
+  margin-bottom: 26px;
+  padding-block: 6px;
+  max-height: 510px;
+  overflow: auto;
+}
+.toolbox .guide-grid {
+  margin: 16px 0 26px;
+}
+.challenge-form {
+  margin: 18px 0;
+}
+.walk {
+  margin: 30px 0;
+  min-width: 0;
+}
+.toolbox .row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (max-width: 740px) {
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+  .study-links a {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .toolbox .tool-card,
+  .study-deck,
+  .tool-fold {
+    padding-inline: 16px;
+  }
+  .problem {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .problem small {
+    width: 100%;
+    order: 4;
+    padding-left: 25px;
+  }
+  #flip {
+    padding: 16px;
+  }
+  .deck-controls {
+    gap: 7px;
+  }
+  .pattern-tools > * {
+    width: 100%;
+  }
+  .tool-fold > summary {
+    font-size: 16px;
+  }
+}

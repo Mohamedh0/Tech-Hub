@@ -1,0 +1,122 @@
+---
+import Shell from '../layouts/Shell.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Cover from '../components/Cover.astro';
+import { ArrowRight, Map, BookOpen, Layers, GraduationCap } from 'lucide-react';
+import { courses, names, descriptions, courseUrl, base, group } from '../lib/catalog';
+const order = [
+  'python',
+  'computing',
+  'mathematics',
+  'analysis',
+  'software',
+  'classical',
+  'deep',
+  'tensorflow',
+  'pytorch',
+  'vision',
+  'language',
+];
+const sorted = order.map((id) => courses.find((c) => c.key === id)!);
+---
+
+<Shell
+  title="Learn at your own pace"
+  description="Explore free interactive courses in programming, computer science and AI."
+>
+  <section class="intro">
+    <div class="wrap">
+      <div class="pitch">
+        <div class="eyebrow">
+          <GraduationCap size={19} />
+          Free learning for everyone
+        </div>
+        <h1>
+          Learn tech.
+          <br />
+          <span>
+            Build real skills.
+            <svg viewBox="0 0 169 14" aria-hidden="true">
+              <path
+                d="M4 11 Q70 -3 165 8"
+                fill="none"
+                stroke="#ffbf32"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+        </h1>
+        <p>
+          Explore computer science, programming and AI with step-by-step lessons, visual labs and
+          hands-on practice.
+        </p>
+        <div class="flex gap-3 flex-wrap">
+          <a href="#courses" class="primary" id="start">
+            Explore courses <ArrowRight size={18} />
+          </a>
+          <a href={base + 'roadmaps/'} class="secondary">
+            <Map size={18} />
+            View roadmaps
+          </a>
+        </div>
+      </div>
+      <HeroArt />
+    </div>
+  </section>
+  <section id="courses" class="wrap">
+    <div class="row">
+      <h2>Explore courses</h2>
+      <span class="count" aria-live="polite">
+        {sorted.length} courses
+      </span>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by topic">
+      {['All courses', 'Foundations', 'Programming', 'Data science', 'AI & ML'].map((g, i) => (
+        <button aria-pressed={i === 0} data-filter={g}>
+          {g}
+        </button>
+      ))}
+    </div>
+    <div class="cards">
+      {sorted.map((c) => (
+        <a
+          href={courseUrl(c)}
+          class="course"
+          data-key={c.key}
+          data-group={group[c.key]}
+          data-list={c.lessons.map((l) => l.id).join(',')}
+        >
+          <Cover id={c.key} />
+          <div class="body">
+            <div class="meta">
+              <BookOpen size={15} />
+              {c.lessons.length} lessons <span>·</span>
+              <Layers size={14} />
+              {c.units.length} levels
+            </div>
+            <h3>{names[c.key]}</h3>
+            <p>{descriptions[c.key]}</p>
+            <div class="row">
+              <strong>View course</strong>
+              <ArrowRight size={17} />
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Shell>
+<script>
+  const cards = [...document.querySelectorAll<HTMLElement>('.course')];
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  filters.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        filters.forEach((el) => el.setAttribute('aria-pressed', String(el === b)));
+        cards.forEach((c) => (c.hidden = i !== 0 && c.dataset.group !== b.dataset.filter));
+        const n = cards.filter((c) => !c.hidden).length;
+        document.querySelector('.count')!.textContent = n + ' courses';
+      }),
+  );
+</script>

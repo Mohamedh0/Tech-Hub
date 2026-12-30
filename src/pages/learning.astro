@@ -1,0 +1,121 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import data from '../../.generated/catalog.json';
+import { courses, names, base, lessonUrl } from '../lib/catalog';
+const links = [
+  ...courses.flatMap((c) =>
+    c.lessons.map((l) => ({
+      id: l.id,
+      key: c.key,
+      title: l.title,
+      topic: names[c.key],
+      href: lessonUrl(c, l),
+    })),
+  ),
+  ...data.articles.map((a) => ({
+    id: a.id,
+    key: 'articles',
+    title: a.title,
+    topic: a.topic,
+    href: base + 'library/' + a.id + '/',
+  })),
+  ...data.advice.map((a) => ({
+    id: a.id,
+    key: 'advice',
+    title: a.title,
+    topic: 'Senior advice',
+    href: base + 'advice/#' + a.id,
+  })),
+  ...data.starPrompts.map((s) => ({
+    id: s.id,
+    key: 'stories',
+    title: s.title,
+    topic: 'STAR stories',
+    href: base + 'career/#stories',
+  })),
+];
+---
+
+<ToolPage
+  title="Notes and bookmarks"
+  label="Your collection"
+  subtitle="Saved only in this browser profile. Anyone using this profile can read your notes and bookmarks."
+>
+  <div class="row">
+    <h2>Saved items</h2>
+    <button class="secondary" id="export-notes" disabled>
+      Download notes and links
+    </button>
+  </div>
+  <p id="no-saves">Bookmark a lesson or write a note to find it here.</p>
+  <div class="guide-grid" id="collection"></div>
+  <script
+    type="application/json"
+    id="resources"
+    set:html={JSON.stringify(links).replaceAll('<', '\\u003c')}
+  />
+</ToolPage>
+<script>
+  import { items, note, record, stories } from '../lib/progress';
+  const entries: { id: string; key: string; topic: string; title: string; href: string }[] =
+    JSON.parse(document.getElementById('resources')!.textContent!);
+  const download = document.querySelector<HTMLButtonElement>('#export-notes')!;
+  const collection = document.getElementById('collection')!;
+  function refresh() {
+    const bookmarks = items('bookmarks'),
+      advice = items('savedAdvice'),
+      drafts = stories();
+    const lines: string[] = [];
+    collection.replaceChildren();
+    for (const entry of entries) {
+      const { id, key, title, href, topic } = entry;
+      const saved =
+        key === 'articles'
+          ? { bookmark: bookmarks.includes(id), notes: note(id) }
+          : key === 'advice'
+            ? { bookmark: advice.includes(id), notes: '' }
+            : key === 'stories'
+              ? { notes: drafts[id], bookmark: false }
+              : record(key, id);
+      const body = String(saved.notes || '').trim();
+      if (!body && !saved.bookmark) continue;
+      const link = document.createElement('a');
+      link.href = href + (body && key !== 'stories' ? '#notes' : '');
+      link.className = 'tool-card';
+      for (const [tag, value] of [
+        ['small', topic],
+        ['h3', title],
+        ['p', body || 'Bookmarked'],
+      ]) {
+        const node = document.createElement(tag);
+        node.textContent = value;
+        link.append(node);
+      }
+      collection.append(link);
+      lines.push([topic + ' · ' + title, link.href, body].join('\n'));
+    }
+    document.getElementById('no-saves')!.hidden = lines.length > 0;
+    download.disabled = !lines.length;
+    download.onclick = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(
+        new Blob([lines.join('\n\n')], { type: 'text/plain;charset=utf-8' }),
+      );
+      a.download = 'tech-hub-notes.txt';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+  }
+  refresh();
+  addEventListener('pageshow', refresh);
+  addEventListener('storage', refresh);
+</script>
+<style>
+  #collection :global(.tool-card) {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #collection :global(p) {
+    white-space: pre-wrap;
+  }
+</style>

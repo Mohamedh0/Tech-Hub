@@ -1,0 +1,42 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import { base } from '../lib/catalog';
+import { cards, patterns, grindPlan } from '../../.generated/catalog.json';
+import { Layers, CodeXml, Briefcase, ArrowUpRight } from 'lucide-react';
+const links = [
+  ['flashcards', 'Flashcards', 'Test your memory with ' + cards.length + ' questions.', Layers],
+  [
+    'patterns',
+    'Coding patterns',
+    'Match a problem to one of ' +
+      patterns.length +
+      ' Python templates and study the time and space costs.',
+    CodeXml,
+  ],
+  [
+    'career',
+    'Career preparation',
+    'Explore ' + grindPlan.length + ' interview problems and prepare stories for interviews.',
+    Briefcase,
+  ],
+] as const;
+---
+
+<ToolPage
+  title="Practice"
+  kind="labs"
+  subtitle="Choose a quick recall session, work through coding patterns or prepare for your next interview."
+>
+  <div class="tool-grid">
+    {links.map(([path, name, detail, Icon]) => (
+      <a href={base + path + '/'} class="tool-card">
+        <div class="row">
+          <Icon size={27} />
+          <ArrowUpRight size={20} />
+        </div>
+        <h2>{name}</h2>
+        <p>{detail}</p>
+      </a>
+    ))}
+  </div>
+</ToolPage>

@@ -1,0 +1,11 @@
+node_modules/
+.astro/
+.assets/
+.generated/
+dist/
+.env*
+*.log
+.vercel/
+/log.txt
+/tasks.txt
+/empty

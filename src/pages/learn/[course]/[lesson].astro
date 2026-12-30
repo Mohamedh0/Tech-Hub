@@ -1,0 +1,351 @@
+---
+import ReadingStep from '../../../components/ReadingStep.astro';
+import Shell from '../../../layouts/Shell.astro';
+import Practice from '../../../components/Practice';
+import { courses, names, base, lessonUrl, courseUrl, level } from '../../../lib/catalog';
+import {
+  ChevronLeft,
+  ChevronDown,
+  Bookmark,
+  PanelLeft,
+  ArrowRight,
+  NotebookPen,
+} from 'lucide-react';
+import '../../../styles/reader.css';
+export function getStaticPaths() {
+  return courses.flatMap((c) =>
+    c.lessons.map((l, i) => ({ params: { course: c.key, lesson: l.id }, props: { c, l, i } })),
+  );
+}
+const { c, l, i } = Astro.props;
+const {
+  id,
+  example,
+  lineNotes,
+  trace,
+  task,
+  starter,
+  hint,
+  tests,
+  answer,
+  options,
+  why,
+  question,
+} = l;
+const runner = {
+  course: c.key,
+  lesson: {
+    practice: l.practice,
+    id,
+    example,
+    lineNotes,
+    trace,
+    task,
+    starter,
+    hint,
+    tests,
+    answer,
+    options,
+    why,
+    question,
+  },
+};
+const sections = [
+  ['idea', 'The idea'],
+  ...(l.visual || l.lab ? [['experiment', 'Visual lab']] : []),
+  ['example', 'Python example'],
+  ...(l.article ? [['guide', 'Complete guide']] : []),
+  ...(l.native ? [['local', 'Local example']] : []),
+  ['practice', 'Practice & quiz'],
+  ['review', 'Review'],
+];
+const next = c.lessons[i + 1],
+  prev = c.lessons[i - 1];
+---
+
+<Shell title={l.title} description={l.goal}>
+  {l.visual && <link rel="stylesheet" href={base + 'runtime/styles/visual-lessons.css'} />}
+  <div class="reader" data-c={c.key} data-id={l.id}>
+    <aside class="rail">
+      <a class="back" href={courseUrl(c)}>
+        <ChevronLeft size={17} /> {names[c.key]}
+      </a>
+      {c.units.map((s) => (
+        <details open={s.ids.includes(l.id)}>
+          <summary>
+            {s.title}
+            <ChevronDown size={16} />
+          </summary>
+          {s.ids.map((id) => {
+            const other = c.lessons.find((item) => item.id === id)!;
+            return (
+              <a
+                data-item={id}
+                class="sideitem"
+                aria-current={l.id === id ? 'page' : undefined}
+                href={lessonUrl(c, other)}
+              >
+                <span>{c.lessons.indexOf(other) + 1}</span>
+                {other.title}
+              </a>
+            );
+          })}
+        </details>
+      ))}
+    </aside>
+    <article class="reading">
+      <div class="row">
+        <a class="eyebrow" href={courseUrl(c)}>
+          <PanelLeft size={17} />
+          {names[c.key]}
+        </a>
+        <div class="flex items-center gap-2">
+          <button
+            class="icon"
+            id="focus"
+            aria-pressed="false"
+            aria-label="Focus reading mode"
+            title="Focus mode"
+          >
+            <PanelLeft size={19} />
+          </button>
+          <button id="bookmark" class="icon" aria-label="Bookmark lesson" aria-pressed="false">
+            <Bookmark size={20} />
+          </button>
+        </div>
+      </div>
+      <div class="lessonmeta">
+        <span>{level(c, l)}</span>Lesson {i + 1} of {c.lessons.length}
+      </div>
+      <h1>{l.title}</h1>
+      <p class="lead">{l.goal}</p>
+      <nav class="smalltoc">
+        {sections.map(([target, name]) => (
+          <a href={'#' + target}>{name}</a>
+        ))}
+      </nav>
+      <section id="idea">
+        <h2>The idea</h2>
+        <p>{l.intro}</p>
+      <ReadingStep id={l.id} />
+        {l.depth && (
+          <>
+            <dl>
+              {l.depth.terms.map(([term, meaning]) => (
+                <div>
+                  <dt>{term}</dt>
+                  <dd>{meaning}</dd>
+                </div>
+              ))}
+            </dl>
+            <h3>Step by step</h3>
+            <p>{l.depth.guide}</p>
+          </>
+        )}
+        {l.mechanism && (
+          <>
+            <h3>How it works</h3>
+            <p>{l.mechanism}</p>
+          </>
+        )}
+      </section>
+      {l.lab && <div class="course-lab" id="experiment" data-lab={l.lab}></div>}
+      {l.visual && <div class="lab vl-course" set:html={l.visual} />}
+      <section id="example">
+        <h2>Python example</h2>
+        <Practice {...runner} mode="example" client:load />
+      </section>
+      {l.article && (
+        <section id="guide" aria-label="Complete guide">
+          <div class="eyebrow">
+            <NotebookPen size={17} /> In depth
+          </div>
+          <div class="prose" set:html={l.article} />
+        </section>
+      )}
+      {l.native && (
+        <section id="local">
+          <h2>Local example · {c.library}</h2>
+          <p>Run this in your local Python environment with the library installed.</p>
+          <pre><code>{l.native}</code></pre>
+        </section>
+      )}
+      <div class="career-nav">
+        <a class="secondary" download href={base + 'downloads/' + l.id + '.py'}>
+          Download example .py
+        </a>
+        {c.library && (
+          <>
+            <a class="secondary" download href={base + 'downloads/' + c.key + '.ipynb'}>
+              Course notebook
+            </a>
+            <a class="quiet" href={c.docs}>
+              {c.library} docs ↗
+            </a>
+          </>
+        )}
+      </div>
+      <section id="practice">
+        <h2>Practice</h2>
+        <Practice {...runner} mode="practice" client:load />
+      </section>
+      <section id="review">
+        <h2>Review</h2>
+        {l.advanced && (
+          <>
+            <h3>Advanced analysis</h3>
+            <p>{l.advanced}</p>
+          </>
+        )}
+        <p>{l.stretch}</p>
+        {l.depth && (
+          <>
+            <h3>Revision notes</h3>
+            <p>{l.why}</p>
+            <p>{l.trace}</p>
+            <p>
+              Explain {l.depth.terms.map((t) => t[0]).join(' and ')} in your own words. Repeat the
+              lab with different inputs.
+            </p>
+          </>
+        )}
+        {l.depth && (
+          <details class="fold">
+            <summary>Challenge · {l.depth.title}</summary>
+            <p>{l.depth.theory}</p>
+            <strong>{l.depth.question}</strong>
+            <form class="challenge-form" data-result={l.depth.result}>
+              <input aria-label="Challenge answer" placeholder="Your answer" autocomplete="off" />
+              <button class="primary">Check answer</button>
+              <button type="reset" class="secondary">
+                Try again
+              </button>
+              <span role="status"></span>
+            </form>
+            <details>
+              <summary>Show reasoning</summary>
+              <p>{l.depth.reason}</p>
+              <pre>{l.depth.program}</pre>
+            </details>
+          </details>
+        )}
+        <label for="notes">
+          <NotebookPen size={18} />
+          Personal notes
+        </label>
+        <textarea id="notes" rows="4" placeholder="Write a reminder or question…"></textarea>
+        <small>
+          Saved in this browser profile. Anyone using this profile can read these notes.
+        </small>
+      </section>
+      <div class="row pagination">
+        {prev ? (
+          <a class="back" href={lessonUrl(c, prev)}>
+            <ChevronLeft size={16} />
+            Previous
+          </a>
+        ) : (
+          <a href={courseUrl(c)}>Course map</a>
+        )}
+        <a class="primary" href={next ? lessonUrl(c, next) : courseUrl(c)}>
+          {next ? 'Next lesson' : 'Course overview'}
+          <ArrowRight size={16} />
+        </a>
+      </div>
+    </article>
+    <aside class="toc">
+      <strong>On this page</strong>
+      {sections.map(([target, name]) => (
+        <a href={'#' + target}>{name}</a>
+      ))}
+      <a href="#notes">My notes</a>
+    </aside>
+  </div>
+</Shell>
+<script>
+  import { record, update } from '../../../lib/progress';
+  const root = document.querySelector<HTMLElement>('.reader')!,
+    c = root.dataset.c!,
+    id = root.dataset.id!,
+    base = document.body.dataset.base!;
+  const notes = document.querySelector<HTMLTextAreaElement>('#notes')!,
+    bookmark = document.getElementById('bookmark')!,
+    focus = document.getElementById('focus')!,
+    guide = document.getElementById('guide');
+  const saved = record(c, id);
+  const challenge = root.querySelector<HTMLFormElement>('.challenge-form');
+  if (challenge) {
+    const field = challenge.querySelector('input')!,
+      msg = challenge.querySelector('span')!;
+    field.oninput = () => {
+      msg.textContent = '';
+    };
+    challenge.onsubmit = (e) => {
+      e.preventDefault();
+      const answer = field.value.trim().replace('−', '-');
+      if (
+        /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(answer) &&
+        Math.abs(Number(answer) - Number(challenge.dataset.result)) < 1e-7
+      ) {
+        msg.textContent = 'Correct. Challenge solved.';
+      } else
+        msg.textContent = 'Try again. Check the units and rounding or open the worked solution.';
+    };
+    challenge.onreset = () => {
+      msg.textContent = '';
+      field.focus();
+    };
+  }
+  notes.value = saved.notes || '';
+  notes.oninput = () => update(c, id, { notes: notes.value });
+  bookmark.onclick = () => update(c, id, { bookmark: !record(c, id).bookmark });
+  focus.onclick = () =>
+    focus.setAttribute('aria-pressed', String(root.classList.toggle('focused')));
+  function refresh() {
+    bookmark.setAttribute('aria-pressed', String(!!record(c, id).bookmark));
+  }
+  refresh();
+  window.addEventListener('study', refresh);
+  window.addEventListener('pageshow', refresh);
+  const win = window as any;
+  function script(path: string, ready: () => void) {
+    const el = document.createElement('script');
+    el.src = base + path;
+    el.onload = ready;
+    document.head.appendChild(el);
+  }
+  const lab = root.querySelector<HTMLElement>('.course-lab');
+  if (lab) script('runtime/js/course-labs.js', () => win.CourseLabs.bind(root, lab.dataset.lab));
+  if (root.querySelector('.vl')) {
+    win.LMS = { saveDebounced: () => {} };
+    script('visuals.js', () => win.VisualLessons.bind(root, { id }, {}));
+  }
+  if (guide) {
+    guide.querySelectorAll<HTMLButtonElement>('.copy-code').forEach(
+      (b) =>
+        (b.onclick = async () => {
+          const text = decodeURIComponent(
+            document.getElementById(b.dataset.copy!)?.dataset.raw || '',
+          );
+          if (text) {
+            try {
+              await navigator.clipboard.writeText(text);
+              b.textContent = 'Copied';
+            } catch {
+              b.textContent = 'Select code to copy';
+            }
+          }
+        }),
+    );
+    const diagrams = guide.querySelectorAll('.mermaid');
+    if (diagrams.length) {
+      script('runtime/vendor/mermaid-11.17.2/dist/mermaid.min.js', () => {
+        win.mermaid.initialize({
+          startOnLoad: false,
+          theme: document.documentElement.classList.contains('dark') ? 'dark' : 'default',
+        });
+        win.mermaid.run({ nodes: diagrams });
+      });
+    }
+  }
+</script>

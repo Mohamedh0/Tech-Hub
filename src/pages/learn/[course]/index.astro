@@ -1,0 +1,101 @@
+---
+import StudyTip from '../../../content/StudyTip.mdx';
+import Shell from '../../../layouts/Shell.astro';
+import Cover from '../../../components/Cover.astro';
+import { courses, names, base, lessonUrl, group } from '../../../lib/catalog';
+import { ChevronRight, ChevronDown, BookOpen, Layers, ArrowRight } from 'lucide-react';
+export function getStaticPaths() {
+  return courses.map((c) => ({ params: { course: c.key }, props: { c } }));
+}
+const { c } = Astro.props;
+const name = names[c.key];
+---
+
+<Shell title={name} description={c.summary}>
+  <div class="wrap overview" data-key={c.key}>
+    <nav class="crumb">
+      <a href={base + '#courses'}>Courses</a>
+      <ChevronRight size={15} />
+      {name}
+    </nav>
+    <section class="overviewhero">
+      <div>
+        <div class="eyebrow">{group[c.key]}</div>
+        <h1>{name}</h1>
+        <p>{c.summary}</p>
+        <div class="flex items-center gap-5 flex-wrap">
+          <a class="primary" id="launch" href={lessonUrl(c, c.lessons[0])}>
+            <span>Start course</span>
+            <ArrowRight size={18} />
+          </a>
+          <div class="meta">
+            <BookOpen size={16} />
+            {c.lessons.length} lessons · <Layers size={16} />
+            {c.units.length} levels
+          </div>
+        </div>
+      </div>
+      <Cover id={c.key} />
+    </section>
+    <div class="columns">
+      <section>
+        <h2>Course curriculum</h2>
+        {c.units.map((u, i) => (
+          <details class="unit" open={i === 0} data-level={i}>
+            <summary>
+              <span class="ordinal">0{i + 1}</span>
+              <span>
+                {u.title}
+                <small>
+                  {u.title === u.level ? '' : u.level + ' · '}
+                  {u.ids.length} {u.ids.length === 1 ? 'lesson' : 'lessons'}
+                </small>
+              </span>
+              <ChevronDown size={20} />
+            </summary>
+            {u.ids.map((id) => {
+              const l = c.lessons.find((l) => l.id === id)!;
+              return (
+                <a class="lessonlink" data-id={id} href={lessonUrl(c, l)}>
+                  <BookOpen size={17} />
+                  <span>
+                    {l.title}
+                    <small>{l.goal}</small>
+                  </span>
+                  <ChevronRight size={17} />
+                </a>
+              );
+            })}
+          </details>
+        ))}
+        {c.study && (
+          <details class="tool-fold walk">
+            <summary>Applied walkthrough · {c.study.title}</summary>
+            <p>{c.study.intro}</p>
+            <p>{c.study.steps}</p>
+            <pre>{c.study.code}</pre>
+            <h3>Interpret the result</h3>
+            <p>{c.study.result}</p>
+            <p>{c.study.stretch}</p>
+          </details>
+        )}
+      </section>
+      <aside>
+        <div class="plan">
+          <StudyTip />
+          {c.library && (
+            <>
+              <a download href={base + 'downloads/' + c.key + '.ipynb'}>
+                Download notebook
+              </a>
+              <a href={c.docs} target="_blank" rel="noopener">
+                {c.library} documentation ↗
+              </a>
+              <p>Install {c.packages} to run the notebook locally.</p>
+            </>
+          )}
+        </div>
+      </aside>
+    </div>
+  </div>
+</Shell>

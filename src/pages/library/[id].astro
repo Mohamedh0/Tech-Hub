@@ -1,0 +1,176 @@
+---
+import ReadingStep from '../../components/ReadingStep.astro';
+import Shell from '../../layouts/Shell.astro';
+import data from '../../../.generated/catalog.json';
+import { base } from '../../lib/catalog';
+import Practice from '../../components/Practice';
+import { Bookmark, ChevronLeft, ArrowRight, NotebookPen, ArrowUpRight } from 'lucide-react';
+import '../../styles/reader.css';
+export function getStaticPaths() {
+  return data.articles.map((article, i) => ({ params: { id: article.id }, props: { article, i } }));
+}
+const { article: a, i } = Astro.props;
+const g = data.guides.flatMap((s) => s.items).find((x) => x.id === a.id);
+const next = data.articles[i + 1];
+const l = a.lesson;
+const refs = [...new Map([...a.sources, ...(g?.sources || [])].map((s) => [s.url, s])).values()];
+const dept = data.departments.find((d) => d.id === a.deptId)!;
+---
+
+<Shell title={a.title} description={a.summary}>
+  <div class="wrap article-frame" data-id={a.id}>
+    <article class="reading">
+      <div class="row">
+        <a class="back" href={base + 'library/?dept=' + a.deptId}>
+          <ChevronLeft size={17} />
+          {dept.short}
+        </a>
+        <button class="icon save" aria-pressed="false" aria-label="Bookmark article">
+          <Bookmark size={20} />
+        </button>
+      </div>
+      <div class="lessonmeta">
+        <span>{a.level}</span>
+        {a.readMin} min with practice
+      </div>
+      <h1>{a.title}</h1>
+      <p class="lead">{a.summary}</p>
+      <ReadingStep id={a.id} />
+      <div class="flex flex-wrap gap-3 mb-6">
+        <a href="#practice" class="secondary">
+          Practice <ArrowRight size={16} />
+        </a>
+      </div>
+      {a.prereqs && (
+        <p class="prereq">
+          <strong>Prerequisites</strong> · {a.prereqs}
+        </p>
+      )}
+      {g && (
+        <details class="fold" id="guided">
+          <summary>Guided reading · {g.title}</summary>
+          <p>{g.intro}</p>
+          <blockquote>{g.example}</blockquote>
+          <strong>{g.question}</strong>
+          {[2, 0, 1].map((n) => (
+            <button class="option" data-answer={n}>
+              {g.options[n]}
+            </button>
+          ))}
+          <p id="result" role="status" data-answer-text={g.feedback}></p>
+          <p>{g.practice}</p>
+        </details>
+      )}
+      <div class="prose" set:html={a.html.replace(/^<h1.*?<\/h1>/, '')} />
+      <section id="practice">
+        <h2>{l.title}</h2>
+        <p>{l.goal}</p>
+        <p>{l.intro}</p>
+        <p>{l.mechanism}</p>
+        {l.lab && <div class="course-lab" data-lab={l.lab}></div>}
+        <Practice course="articles" lesson={l} mode="example" client:visible />
+        <h3>Practice & knowledge check</h3>
+        <Practice course="articles" lesson={l} mode="practice" client:visible />
+        <h3>Go further</h3>
+        <p>{l.advanced}</p>
+        <p>{l.stretch}</p>
+      </section>
+      <section id="references">
+        <h2>Further reading</h2>
+        {refs.map((s) => (
+          <a class="line" href={s.url} target="_blank" rel="noopener noreferrer">
+            {s.label}
+            <ArrowUpRight size={15} />
+          </a>
+        ))}
+      </section>
+      <label for="notes">
+        <NotebookPen size={17} />
+        Article notes
+      </label>
+      <small>Saved in this browser profile. Anyone using this profile can read these notes.</small>
+      <textarea rows="4" id="notes" placeholder="What will you remember?"></textarea>
+      <div class="row pagination">
+        <a class="primary" href={base + 'library/' + (next ? next.id + '/' : '')}>
+          {next ? 'Next article' : 'Library'}
+          <ArrowRight size={16} />
+        </a>
+      </div>
+    </article>
+    <aside class="toc">
+      <strong>On this page</strong>
+      {g && <a href="#guided">Guided reading</a>}
+      {a.toc
+        .filter((t) => t.lvl === 2)
+        .map((t) => (
+          <a href={'#' + t.slug}>{t.text}</a>
+        ))}
+      <a href="#practice">Practice & quiz</a>
+      <a href="#references">Further reading</a>
+      <a href="#notes">My notes</a>
+    </aside>
+  </div>
+</Shell>
+<script>
+  import { items, toggle, note, annotate } from '../../lib/progress';
+  const frame = document.querySelector<HTMLElement>('.article-frame')!,
+    id = frame.dataset.id!;
+  const save = frame.querySelector<HTMLButtonElement>('.save')!,
+    notes = frame.querySelector<HTMLTextAreaElement>('#notes')!;
+  notes.value = note(id);
+  notes.oninput = () => annotate(id, notes.value);
+  function refresh() {
+    save.setAttribute('aria-pressed', String(items('bookmarks').includes(id)));
+  }
+  refresh();
+  window.addEventListener('pageshow', refresh);
+  save.onclick = () => {
+    toggle('bookmarks', id);
+    refresh();
+  };
+  const guide = frame.querySelector<HTMLDetailsElement>('#guided');
+  if (guide) {
+    const result = guide.querySelector<HTMLElement>('#result')!;
+    const open = () => {
+      if (location.hash === '#guided') guide.open = true;
+    };
+    open();
+    addEventListener('hashchange', open);
+    guide.querySelectorAll<HTMLButtonElement>('button').forEach(
+      (b) =>
+        (b.onclick = () => {
+          const correct = b.dataset.answer === '0';
+          result.textContent = correct
+            ? 'Correct. ' + result.dataset.answerText
+            : 'Try again. Review the example above.';
+        }),
+    );
+  }
+  const base = document.body.dataset.base + 'runtime/';
+  function load(file: string, cb: (w: any) => void) {
+    const s = document.createElement('script');
+    s.src = base + file;
+    s.onload = () => cb(window);
+    document.head.append(s);
+  }
+  const lab = frame.querySelector<HTMLElement>('[data-lab]');
+  if (lab) load('js/course-labs.js', (w) => w.CourseLabs.bind(frame, lab.dataset.lab));
+  if (frame.querySelector('.mermaid'))
+    load('vendor/mermaid-11.17.2/dist/mermaid.min.js', (w) => {
+      w.mermaid.initialize({
+        startOnLoad: false,
+        theme: document.documentElement.classList.contains('dark') ? 'dark' : 'default',
+      });
+      w.mermaid.run();
+    });
+  frame.querySelectorAll<HTMLButtonElement>('.copy-code').forEach(
+    (b) =>
+      (b.onclick = async () => {
+        const raw = document.getElementById(b.dataset.copy!)?.dataset.raw;
+        if (raw) {
+          await navigator.clipboard.writeText(decodeURIComponent(raw));
+          b.textContent = 'Copied';
+        }
+      }),
+  );
+</script>

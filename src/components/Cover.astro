@@ -1,0 +1,101 @@
+---
+const { id } = Astro.props;
+const tone: Record<string, string> = {
+  python: '#fff0bd',
+  computing: '#d9e9ff',
+  mathematics: '#e6dfff',
+  analysis: '#c9f4e7',
+  software: '#ffdfce',
+  deep: '#ffdfed',
+  classical: '#ffe6cc',
+  vision: '#ffe3ba',
+  pytorch: '#ffddce',
+  tensorflow: '#fff2b0',
+  language: '#dfebff',
+};
+const grid = Array.from({ length: 9 }, (_, i) => i);
+---
+
+<div class="cover" style={'--tint:' + tone[id]} aria-hidden="true">
+  <svg
+    viewBox="0 0 280 142"
+    stroke="#192953"
+    stroke-width="2.3"
+    fill="none"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <g stroke-width="1.6">
+      <path
+        d="M48 39q9 0 9-10 0 10 9 10-9 0-9 10 0-10-9-10M211 100q8 0 8-9 0 9 8 9-8 0-8 9 0-9-8-9"
+        fill="#fff"
+      />
+      <circle cx="211" cy="29" r="3" />
+      <circle cx="64" cy="108" r="3" />
+    </g>
+    {id === 'python' ? (
+      <g transform="translate(140 71) rotate(-9)">
+        {['#4478e5', '#ffbf24'].map((color, i) => (
+          <g transform={'rotate(' + 180 * i + ')'}>
+            <path
+              fill={color}
+              d="M-24-27v-11q0-13 24-13t24 13v21q0 14-15 14h-20q-18 0-18 17v10h-9q-13 0-13-24t13-24h39v-3Z"
+            />
+            <circle cx="-12" cy="-39" r="3.5" fill="#fff" stroke="none" />
+          </g>
+        ))}
+      </g>
+    ) : id === 'computing' ? (
+      <g transform="translate(84 15) rotate(-5 56 56)">
+        <path d="M6 78h99l9 18-7 7H-3l-4-7Z" fill="#79a2fa" />
+        <path d="M-7 96h121l-9-18H6Z" fill="#fff" />
+        <rect x="6" width="99" height="78" rx="9" fill="#f7fbff" />
+        <rect x="15" y="9" width="81" height="53" rx="6" fill="#3560d7" />
+        <path d="M34 25l11 10-11 10m20 0h17" stroke="white" stroke-width="4" />
+        <circle cx="87" cy="70" r="2" fill="#42cc9f" />
+        <path d="M9 89h91M16 84h78" stroke-dasharray="4 4" />
+      </g>
+    ) : id === 'mathematics' ? (
+      <g transform="translate(140 72)">
+        <path d="M-59 37 57-16M-48-24 53 39M0 53V-56m-5 6 5-6 5 6" />
+        {grid.map((i) => (
+          <path
+            d={`M${-61 + i * 7} ${1 - i * 5}q35 ${80 - i * 16} 66 0l-3 6q-32 ${83 - i * 16}-66 0z`}
+            fill={i % 2 ? '#b493fe' : '#9b78fb'}
+            stroke-width="1.4"
+          />
+        ))}
+        <path d="M-59 43v-8h8M48 31l5 8-10 1" />
+      </g>
+    ) : id === 'analysis' ? (
+      <g transform="translate(87 20)">
+        {['#4c79ff', '#a788fa', '#ffca4b'].map((color, i) => (
+          <g transform={`translate(${i * 34} ${64 - i * 19})`}>
+            <path d={`M0 0l10-6h23v${27 + i * 19}l-10 6H0Z`} fill={color} />
+            <path d={`M0 0h23v${27 + i * 19}M23 0l10-6`} />
+          </g>
+        ))}
+        <path d="M0 42l26-24 21 7L80-3m-16 0h16v16" stroke-width="4" />
+      </g>
+    ) : id === 'software' || id === 'tensorflow' || id === 'pytorch' ? (
+      <g transform="translate(140 71) rotate(-7)">
+        <rect x="-52" y="-37" width="112" height="86" rx="8" fill="#6277ca" />
+        <rect x="-58" y="-44" width="112" height="86" rx="8" fill="#fff" />
+        <path d="M-58-24H54M-49-34h1m7 0h1m7 0h1" />
+        <path d="m-19-4-17 13 17 12M19-4 36 9 19 21M6-10-6 27" stroke="#465bea" stroke-width="5" />
+      </g>
+    ) : (
+      <g transform="translate(140 70)">
+        {[-35, 0, 35].map((y) => [-24, 24].map((z) => <path d={`M-52 ${z} 0 ${y} 52 ${z}`} />))}
+        {[-35, 0, 35].map((y) => (
+          <circle cy={y} r="11" fill="#a080fa" />
+        ))}
+        {[-52, 52].map((x) =>
+          [-24, 24].map((y) => (
+            <circle cx={x} cy={y} r="11" fill={x < 0 ? '#ffcb55' : '#61d9cc'} />
+          )),
+        )}
+      </g>
+    )}
+  </svg>
+</div>

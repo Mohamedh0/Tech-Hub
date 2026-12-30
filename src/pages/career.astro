@@ -1,0 +1,106 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import { departments, grindPlan, starPrompts, plans } from '../../.generated/catalog.json';
+import { base } from '../lib/catalog';
+---
+
+<ToolPage
+  title="Career preparation"
+  kind="career"
+  label="European job search"
+  subtitle="Plan your interviews, practice coding and prepare examples of your work for employers."
+>
+  <nav class="career-nav">
+    {['Plans', 'Problems', 'Stories', 'Skills'].map((t, i) => (
+      <a class="secondary" href={'#' + ['plans', 'problems', 'stories', 'skills'][i]}>
+        {t}
+      </a>
+    ))}
+  </nav>
+  <h2 id="plans">Interview plans</h2>
+  <div class="guide-grid">
+    {plans.map((p) => (
+      <div class="tool-card">
+        <span class="tag">{p.days}</span>
+        <h3>{p.target}</h3>
+        <p>{p.focus}</p>
+      </div>
+    ))}
+  </div>
+  <div class="row">
+    <h2 id="problems">Coding practice</h2>
+  </div>
+  <div class="pattern-tools">
+    {[
+      ['plan', 'All plans'],
+      ['diff', 'All difficulties'],
+    ].map(([key, title]) => (
+      <select id={key} aria-label={title}>
+        <option value="">{title}</option>
+        {[...new Set(grindPlan.map((g) => (key === 'plan' ? g.plan : g.diff)))].map((s) => (
+          <option>{s}</option>
+        ))}
+      </select>
+    ))}
+  </div>
+  <div class="check-list">
+    {grindPlan.map((g) => (
+      <div class="problem" data-plan={g.plan} data-diff={g.diff}>
+        <a href={'https://leetcode.com/problems/' + g.slug + '/'} target="_blank" rel="noopener">
+          {g.name} ↗
+        </a>
+        <small>
+          {g.plan} · {g.pat}
+        </small>
+        <span class="tag">{g.diff}</span>
+      </div>
+    ))}
+    <p id="no-problems" hidden>
+      No problems match both filters.
+    </p>
+  </div>
+  <h2 id="stories">STAR stories</h2>
+  <p>
+    Describe the situation, your task, the action you took and the result. Drafts save in this
+    browser profile. Anyone using it can read your drafts.
+  </p>
+  {starPrompts.map((s) => (
+    <details class="tool-fold">
+      <summary>{s.title}</summary>
+      <p>{s.hint}</p>
+      <textarea
+        rows="6"
+        aria-label={s.title}
+        data-story={s.id}
+        placeholder="What did you do, and what changed?"
+      ></textarea>
+    </details>
+  ))}
+  <h2 id="skills">Skills by department</h2>
+  <div class="guide-grid">
+    {departments.map((d) => (
+      <a class="tool-card" href={base + 'departments/#' + d.id} data-dept={d.id}>
+        <h3>{d.short}</h3>
+      </a>
+    ))}
+  </div>
+</ToolPage>
+<script>
+  import { stories, saveStory } from '../lib/progress';
+  const plan = document.querySelector<HTMLSelectElement>('#plan')!,
+    diff = document.querySelector<HTMLSelectElement>('#diff')!;
+  plan.onchange = diff.onchange = () => {
+    const rows = [...document.querySelectorAll<HTMLElement>('.problem')];
+    for (const r of rows)
+      r.hidden = !!(
+        (plan.value && plan.value !== r.dataset.plan) ||
+        (diff.value && diff.value !== r.dataset.diff)
+      );
+    document.getElementById('no-problems')!.hidden = rows.some((r) => !r.hidden);
+  };
+  for (const el of document.querySelectorAll<HTMLTextAreaElement>('[data-story]')) {
+    const id = el.dataset.story!;
+    el.value = stories()[id] || '';
+    el.oninput = () => saveStory(id, el.value);
+  }
+</script>

@@ -1,0 +1,115 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import { cards } from '../../.generated/catalog.json';
+import { Shuffle, ChevronLeft, ChevronRight, RotateCw } from 'lucide-react';
+---
+
+<ToolPage
+  title="Flashcards"
+  kind="cards"
+  label={cards.length + ' recall questions'}
+  subtitle="Say your answer aloud, then flip the card to check your reasoning."
+>
+  <div id="deck" class="study-deck">
+    <div class="row">
+      <select aria-label="Choose a deck">
+        <option value="">All topics</option>
+        {[...new Set(cards.map((c) => c.cat))].map((c) => (
+          <option>{c}</option>
+        ))}
+      </select>
+    </div>
+    <button id="flip" aria-live="polite">
+      {cards.map((c) => (
+        <span hidden data-card={c.id} data-topic={c.cat}>
+          <span class="tag">{c.cat}</span>
+          <strong>{c.q}</strong>
+          <span class="answer" hidden>
+            {c.a}
+          </span>
+        </span>
+      ))}
+      <span id="cue"></span>
+    </button>
+    <div class="row deck-controls">
+      <button class="secondary" id="prev" aria-label="Previous">
+        <ChevronLeft />
+      </button>
+      <button class="secondary" id="random">
+        <Shuffle size={17} />
+        Shuffle
+      </button>
+      <button class="secondary" id="reveal">
+        <RotateCw size={17} />
+        Flip
+      </button>
+      <button class="secondary" id="next" aria-label="Next">
+        <ChevronRight />
+      </button>
+    </div>
+    <p class="key-help">Space to flip · Left and right arrows to move between cards</p>
+  </div>
+</ToolPage>
+<script>
+  const deck = document.querySelector<HTMLElement>('#deck')!,
+    all = [...deck.querySelectorAll<HTMLElement>('[data-card]')],
+    filter = deck.querySelector('select')!;
+  const btn = (id: string) => deck.querySelector<HTMLButtonElement>('#' + id)!;
+  let index = 0,
+    flipped = false;
+  const selection = () => all.filter((c) => !filter.value || filter.value === c.dataset.topic);
+  function render() {
+    const cards = selection();
+    index = cards.length ? (index + cards.length) % cards.length : 0;
+    const current = cards[index];
+    for (const card of all) {
+      card.hidden = card !== current;
+      card.querySelector<HTMLElement>('.answer')!.hidden = !flipped;
+    }
+    deck.querySelector('#cue')!.textContent = current
+      ? index + 1 + ' / ' + cards.length + (flipped ? ' · Hide answer' : ' · Show answer')
+      : 'No cards for this topic.';
+    deck.querySelectorAll('button').forEach((b) => (b.disabled = !current));
+  }
+  function move(i: number) {
+    index = i;
+    flipped = false;
+    render();
+  }
+  function locate() {
+    filter.value = '';
+    move(
+      Math.max(
+        0,
+        all.findIndex((a) => a.dataset.card === location.hash.slice(1)),
+      ),
+    );
+  }
+  locate();
+  addEventListener('hashchange', locate);
+  filter.onchange = () => move(0);
+  btn('prev').onclick = () => move(index - 1);
+  btn('next').onclick = () => move(index + 1);
+  btn('random').onclick = () =>
+    move(index + 1 + Math.floor(Math.random() * Math.max(1, selection().length - 1)));
+  btn('flip').onclick = btn('reveal').onclick = () => {
+    flipped = !flipped;
+    render();
+  };
+  document.addEventListener('keydown', (e) => {
+    if (
+      document.querySelector('dialog[open]') ||
+      /INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName) ||
+      e.altKey ||
+      e.ctrlKey ||
+      e.metaKey
+    )
+      return;
+    if (e.code === 'Space' && !(e.target instanceof HTMLButtonElement)) {
+      e.preventDefault();
+      btn('flip').click();
+    }
+    if (e.key === 'ArrowLeft') btn('prev').click();
+    if (e.key === 'ArrowRight') btn('next').click();
+  });
+</script>

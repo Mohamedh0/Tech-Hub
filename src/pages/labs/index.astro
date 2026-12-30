@@ -1,0 +1,143 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import Section from '../../components/Section.astro';
+import { base, courses, lessonUrl } from '../../lib/catalog';
+import { labs } from '../../lib/sections';
+import { ArrowRight, SlidersHorizontal } from 'lucide-react';
+const interactive = courses.filter((c) => c.lessons.some((l) => l.visual || l.lab));
+---
+
+<Shell title="Labs" description="Explore engineering concepts with interactive simulations.">
+  <Section
+    kind="labs"
+    label="Interactive experiments"
+    title="Labs"
+    subtitle="Change one variable, predict what will happen and watch the system respond."
+  />
+  <div class="wrap zone">
+    <div class="row mb-6">
+      <h2>Simulators</h2>
+      <a href="#course-labs" class="quiet">
+        Course labs ↓
+      </a>
+    </div>
+    <div class="sim-grid">
+      {labs.map((lab, i) => (
+        <a class="sim" href={base + 'labs/' + lab.id + '/'} data-sim={lab.id}>
+          <div
+            class="diagram"
+            style={'background-color:' + ['#dfebff', '#e5dcff', '#c6f2e4', '#ffeab7'][i]}
+          >
+            <svg
+              viewBox="0 0 180 146"
+              fill="none"
+              stroke="#142554"
+              stroke-width="2"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              {i === 0 ? (
+                <g>
+                  <path d="M34 73H90V29H143M90 73v43h53" />
+                  {[
+                    [34, 73],
+                    [90, 73],
+                    [143, 29],
+                    [143, 116],
+                  ].map(([x, y], j) => (
+                    <g transform={`translate(${x} ${y})`}>
+                      <rect x="-15" y="-15" width="34" height="34" rx="7" fill="#263e77" />
+                      <rect
+                        x="-18"
+                        y="-18"
+                        width="34"
+                        height="34"
+                        rx="7"
+                        fill={['#fff', '#5482ff', '#ffc854', '#7ae3c6'][j]}
+                      />
+                      <path d="M-9-5H6M-9 3H0" />
+                    </g>
+                  ))}
+                </g>
+              ) : i === 1 ? (
+                <g>
+                  {[0, 1, 2, 3, 4].map((y) =>
+                    [0, 1, 2, 3, 4].map((x) => (
+                      <rect
+                        x={32 + 24 * x}
+                        y={15 + 24 * y}
+                        width="20"
+                        height="20"
+                        rx="4"
+                        fill={x > y ? 'white' : ['#ffcb41', '#5183fc', '#a39afb'][(y + x) % 3]}
+                      />
+                    )),
+                  )}
+                </g>
+              ) : i === 2 ? (
+                <g>
+                  <path d="M23 20v103h137" />
+                  <path d="m25 115 78-80h52" stroke-width="5" stroke="#3b61f5" />
+                  <path d="M74 123V65H22M104 35v88" stroke-dasharray="4 5" />
+                  <circle cx="74" cy="65" r="11" fill="#ffbe35" />
+                </g>
+              ) : (
+                <g>
+                  {[0, 1, 2].map((n) => (
+                    <g>
+                      <path d={`M61 ${35 + n * 38} L120 ${35 + [2, 0, 1][n] * 38}`} />
+                      <rect
+                        x="20"
+                        y={20 + n * 38}
+                        width="44"
+                        height="26"
+                        rx="6"
+                        fill={['#7695ff', '#9ce6d3', '#c2aaff'][n]}
+                      />
+                      <rect
+                        x="117"
+                        y={20 + n * 38}
+                        width="44"
+                        height="26"
+                        rx="6"
+                        fill={['#9ce6d3', '#c2aaff', '#7695ff'][n]}
+                      />
+                    </g>
+                  ))}
+                </g>
+              )}
+            </svg>
+          </div>
+          <div>
+            <small class="eyebrow">{lab.category}</small>
+            <h3>{lab.title}</h3>
+            <p>{lab.text}</p>
+            <span class="quiet">
+              Open lab <ArrowRight size={16} />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <section id="course-labs">
+      <h2>Course labs</h2>
+      <p>Open a lesson directly at its interactive experiment.</p>
+      <div class="guide-grid">
+        {interactive.map((c) => (
+          <details class="subtle">
+            <summary>{c.title}</summary>
+            {c.lessons
+              .filter((l) => l.visual || l.lab)
+              .map((l) => (
+                <a class="line" href={lessonUrl(c, l) + '#experiment'}>
+                  {l.title}
+                  <SlidersHorizontal size={16} />
+                </a>
+              ))}
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</Shell>

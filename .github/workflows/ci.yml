@@ -1,0 +1,53 @@
+name: CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  verify:
+    name: Verify lessons and site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm ci --no-fund
+      - name: Run course examples and exercise checks
+        run: python -B tests/content-audit.py
+      - name: Check types and build for Vercel
+        run: npm run verify
+      - name: Exercise the production build in Chrome
+        env:
+          BROWSER_CHANNEL: chrome
+        run: |
+          set -euo pipefail
+          node node_modules/astro/bin/astro.mjs preview --host 127.0.0.1 --port 4390 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl -fsS --retry 15 --retry-delay 1 --retry-connrefused http://127.0.0.1:4390/ -o /dev/null
+          npm test
+          npm run test:mobile
+      - name: Check project subpath compatibility
+        env:
+          SITE_BASE: /Tech-Hub/
+        run: npm run build && npm run test:dist

@@ -1,0 +1,130 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Section from '../components/Section.astro';
+import { advice } from '../../.generated/catalog.json';
+import { Bookmark, Search, Lightbulb, ChevronDown } from 'lucide-react';
+---
+
+<Shell title="Senior Advice" description="Build your own playbook of engineering decisions.">
+  <Section
+    kind="advice"
+    label="Engineering playbook"
+    title="Senior Advice"
+    subtitle="See how experienced engineers approach tradeoffs. Save the ideas you want to apply to your own work."
+  />
+  <div class="wrap zone">
+    <div class="tools">
+      <label>
+        <Search size={18} />
+        <input
+          type="search"
+          aria-label="Search senior advice"
+          placeholder="Search advice, people or practices"
+        />
+      </label>
+      <button class="secondary save" id="mine" aria-pressed="false">
+        <Bookmark size={17} />
+        Saved <span></span>
+      </button>
+    </div>
+    <div class="filters">
+      {['All topics', ...new Set(advice.map((a) => a.cat))].map((cat, i) => (
+        <button aria-pressed={i === 0}>{cat}</button>
+      ))}
+    </div>
+    <div class="advice-list">
+      {advice.map((a) => (
+        <article class="sheet" id={a.id} data-cat={a.cat}>
+          <div class="row">
+            <span class="tag">{a.cat}</span>
+            <button class="icon save" aria-pressed="false" aria-label={'Save ' + a.title}>
+              <Bookmark size={18} />
+            </button>
+          </div>
+          <h3>{a.title}</h3>
+          <p>{a.principle}</p>
+          <div class="byline">Source · {a.author}</div>
+          <details>
+            <summary>
+              See it in practice <ChevronDown size={17} />
+            </summary>
+            <p>{a.juniorVsSenior}</p>
+            <div class="action">
+              <Lightbulb size={20} />
+              <p>{a.action}</p>
+            </div>
+          </details>
+        </article>
+      ))}
+    </div>
+    <div class="empty" hidden>
+      <h3>No advice matches this view</h3>
+      <button class="secondary">Show all advice</button>
+    </div>
+  </div>
+</Shell>
+<script>
+  import { items, toggle } from '../lib/progress';
+  const input = document.querySelector<HTMLInputElement>('.tools input')!,
+    mine = document.querySelector<HTMLButtonElement>('#mine')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-cat]')],
+    filters = [...document.querySelectorAll<HTMLButtonElement>('.filters button')];
+  let active = 0,
+    onlySaved = location.search.includes('saved');
+  function draw() {
+    const saved = items('savedAdvice');
+    mine.setAttribute('aria-pressed', String(onlySaved));
+    mine.querySelector('span')!.textContent = String(saved.length);
+    filters.forEach((b, i) => b.setAttribute('aria-pressed', String(i === active)));
+    for (const card of cards) {
+      const yes = saved.includes(card.id);
+      card.querySelector('button')!.setAttribute('aria-pressed', String(yes));
+      card.hidden = !!(
+        (active && filters[active].textContent !== card.dataset.cat) ||
+        (onlySaved && !yes) ||
+        !card.textContent!.toLowerCase().includes(input.value.toLowerCase().trim())
+      );
+    }
+    document.querySelector<HTMLElement>('.empty')!.hidden = cards.some((a) => !a.hidden);
+  }
+  input.oninput = draw;
+  mine.onclick = () => {
+    onlySaved = !onlySaved;
+    draw();
+  };
+  cards.forEach(
+    (a) =>
+      (a.querySelector('button')!.onclick = () => {
+        toggle('savedAdvice', a.id);
+        draw();
+      }),
+  );
+  filters.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        active = i;
+        draw();
+      }),
+  );
+  document.querySelector<HTMLButtonElement>('.empty button')!.onclick = () => {
+    active = 0;
+    onlySaved = false;
+    input.value = '';
+    draw();
+  };
+  function openCard() {
+    const a = cards.find((a) => '#' + a.id === location.hash);
+    if (a) {
+      input.value = '';
+      onlySaved = false;
+      active = 0;
+      draw();
+      a.querySelector('details')!.open = true;
+      a.scrollIntoView();
+    }
+  }
+  draw();
+  openCard();
+  addEventListener('hashchange', openCard);
+  addEventListener('pageshow', draw);
+</script>

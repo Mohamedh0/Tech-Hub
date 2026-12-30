@@ -1,0 +1,22 @@
+name: Lesson correction
+description: Report a factual error, confusing explanation or broken example.
+title: "[Lesson] "
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson title, ID or link
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Which passage or example needs attention?
+      description: Explain where you got stuck or what the example returned.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested clarification or expected result
+      description: Include official documentation, a calculation or a small example if available.

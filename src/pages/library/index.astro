@@ -1,0 +1,162 @@
+---
+import Shell from '../../layouts/Shell.astro';
+import Section from '../../components/Section.astro';
+import { base } from '../../lib/catalog';
+import data from '../../../.generated/catalog.json';
+import { Bookmark, Search, ArrowUpRight, Clock, BookOpen } from 'lucide-react';
+const { departments, articles } = data;
+---
+
+<Shell title="Library" description="Browse all Tech Hub engineering articles and worked examples.">
+  <Section
+    kind="library"
+    label={articles.length + ' articles · ' + departments.length + ' departments'}
+    title="Library"
+    subtitle="Find an explanation, work through an example and save the articles you want to revisit."
+  />
+  <div class="wrap zone">
+    <a class="quiet mb-4" href={base + 'departments/'}>
+      Browse department guides →
+    </a>
+    <div class="tools">
+      <label>
+        <Search size={18} />
+        <input type="search" placeholder="Search topics or articles" aria-label="Search library" />
+      </label>
+      <select id="dept" aria-label="Department">
+        <option value="">All departments</option>
+        {departments.map((d) => (
+          <option value={d.id}>{d.short}</option>
+        ))}
+      </select>
+      <select id="level" aria-label="Article level">
+        <option value="">All levels</option>
+        {[...new Set(articles.map((a) => a.level))].map((l) => (
+          <option>{l}</option>
+        ))}
+      </select>
+      <select id="sort" aria-label="Order">
+        <option value="">Curriculum order</option>
+        <option value="short">Shortest first</option>
+        <option value="name">Title A–Z</option>
+      </select>
+    </div>
+    <div class="row facetrow">
+      <div class="filters">
+        {['All articles', 'Saved'].map((s, i) => (
+          <button data-choice={i} aria-pressed={i === 0}>
+            {s}
+          </button>
+        ))}
+      </div>
+      <small role="status" id="total"></small>
+    </div>
+    <div class="shelf">
+      {articles.map((a, i) => (
+        <article
+          class="sheet"
+          data-article={a.id}
+          data-dept={a.deptId}
+          data-level={a.level}
+          data-time={a.readMin}
+          data-index={i}
+        >
+          <div class="row">
+            <span class="tag">{a.topic}</span>
+            <button class="icon save" aria-label={'Save ' + a.short} aria-pressed="false">
+              <Bookmark size={18} />
+            </button>
+          </div>
+          <a href={base + 'library/' + a.id + '/'}>
+            <h3>{a.title}</h3>
+            <p>{a.summary}</p>
+            <div class="meta">
+              <Clock size={15} />
+              {a.readMin} min study · {a.level}
+              <span class="readmarker">Read</span>
+              <ArrowUpRight className="ml-auto" size={19} />
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+    <div class="empty" hidden>
+      <BookOpen />
+      <h3>No matching articles</h3>
+      <button class="secondary">Clear filters</button>
+    </div>
+  </div>
+</Shell>
+<script>
+  import { items, toggle } from '../../lib/progress';
+  const field = (q: string) => document.querySelector<HTMLInputElement>(q)!;
+  const input = field('.tools input'),
+    dept = field('#dept'),
+    level = field('#level'),
+    sort = field('#sort');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-article]')];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-choice]')];
+  const params = new URLSearchParams(location.search);
+  let choice = ['1', '3'].includes(params.get('tab') || '') ? 1 : 0;
+  for (const el of [input, dept, level, sort]) el.value = params.get(el.id || 'q') || '';
+  function render() {
+    const saved = items('bookmarks'),
+      text = input.value.toLowerCase().trim();
+    let n = 0;
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === choice)));
+    for (const el of cards) {
+      const a = el.dataset,
+        id = a.article!,
+        marked = saved.includes(id);
+      el.querySelector('button')!.setAttribute('aria-pressed', String(marked));
+      el.hidden = !!(
+        (dept.value && a.dept !== dept.value) ||
+        (level.value && a.level !== level.value) ||
+        !el.textContent?.toLowerCase().includes(text) ||
+        (choice === 1 && !marked)
+      );
+      if (!el.hidden) n++;
+    }
+    document
+      .querySelector('.shelf')!
+      .append(
+        ...cards.sort((x, y) =>
+          sort.value === 'short'
+            ? Number(x.dataset.time) - Number(y.dataset.time)
+            : sort.value === 'name'
+              ? x
+                  .querySelector('h3')!
+                  .textContent!.localeCompare(y.querySelector('h3')!.textContent!)
+              : Number(x.dataset.index) - Number(y.dataset.index),
+        ),
+      );
+    field('#total').textContent = n + ' ' + (n === 1 ? 'article' : 'articles');
+    field('.empty').hidden = !!n;
+    const p = new URLSearchParams();
+    for (const el of [input, dept, level, sort]) if (el.value) p.set(el.id || 'q', el.value);
+    if (choice) p.set('tab', String(choice));
+    history.replaceState(null, '', location.pathname + (p.size ? '?' + p : ''));
+  }
+  for (const el of [input, dept, level, sort]) el.oninput = render;
+  buttons.forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        choice = i;
+        render();
+      }),
+  );
+  cards.forEach(
+    (el) =>
+      (el.querySelector('button')!.onclick = () => {
+        toggle('bookmarks', el.dataset.article!);
+        render();
+      }),
+  );
+  field('.empty button').onclick = () => {
+    choice = 0;
+    input.value = dept.value = level.value = sort.value = '';
+    render();
+  };
+  render();
+  addEventListener('pageshow', render);
+</script>

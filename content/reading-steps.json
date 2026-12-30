@@ -1,0 +1,1382 @@
+{
+  "ai-01-transformers-tokenization-attention": {
+    "key": "nlp-06",
+    "question": "What does a language model reuse when it generates the next token?",
+    "answer": "At inference, earlier positions in an ordinary causal decoder already have keys and values. Save them so the new query can attend to prior positions without recomputing those projections. The saved arrays grow with sequence length, so speed comes at a memory cost."
+  },
+  "ai-02-prompting-structured-outputs": {
+    "key": "nlp-08",
+    "question": "Why can a perfectly formatted model response still be wrong?",
+    "answer": "A schema may require a category from billing or shipping. A valid response can still route a damaged package to billing. Check structure first, then verify the decision against labeled cases. Handle refusals and incomplete responses separately."
+  },
+  "ai-03-embeddings-advanced-rag": {
+    "key": "nlp-04",
+    "question": "What must happen before a model can answer from a private manual?",
+    "answer": "Split the manual into passages, represent them for retrieval and fetch relevant authorized passages for the question. Provide those as evidence to the generator. Inspect the retrieved text first when diagnosing a wrong answer."
+  },
+  "ai-04-finetuning-lora-dpo": {
+    "key": "dln-05",
+    "question": "What changes when you train a small adapter instead of updating a full matrix?",
+    "answer": "Keep the original weights fixed and learn a correction through two smaller matrices. A 100 by 100 matrix has 10,000 entries. A rank-four correction uses 100 × 4 plus 4 × 100, or 800 trainable entries, excluding other trainable components."
+  },
+  "ai-05-mcp-guardrails-llmops": {
+    "key": "lc-01-overview-models-tools",
+    "question": "What if the tool’s input is valid but the request is forbidden?",
+    "answer": "A perfectly formatted deletion request can still refer to another team’s document. Separate the checks. Validate the shape, identify the caller, check access to that document and require any necessary approval before acting. Record the outcome without copying private content."
+  },
+  "cf-01": {
+    "key": "-",
+    "question": "Where is a sentence between typing it and saving it?",
+    "answer": "The keyboard supplies input. The editor keeps a working copy in memory and draws it on the screen. Saving asks storage to retain it. Close and reopen the document to distinguish what was visible from what was saved."
+  },
+  "cf-02": {
+    "key": "cf-01",
+    "question": "Why can three switches identify eight positions instead of six?",
+    "answer": "Each switch doubles the possible arrangements. Start with one empty arrangement, then count two, four and eight as switches are added. If one pattern means unavailable, seven patterns remain for positions."
+  },
+  "cf-03": {
+    "key": "cf-02",
+    "question": "How can you check the value of 1010 without memorizing a table?",
+    "answer": "Start with the rightmost position worth one. Moving left doubles the value to two, four and eight. The two ones select eight and two. Their sum is ten. The zeros hold places even though they contribute nothing."
+  },
+  "cf-04": {
+    "key": "cf-03",
+    "question": "Why does hexadecimal 10 mean sixteen?",
+    "answer": "A position one place to the left counts full groups of the base. In hexadecimal that group is sixteen. After the digit F, which represents fifteen, incrementing produces one full group and zero units."
+  },
+  "cf-05": {
+    "key": "cf-02",
+    "question": "How long would an ideal 8 Mb/s connection take to move 8 MB?",
+    "answer": "Lowercase b means bits and uppercase B means bytes. Eight million bytes contain 64 million bits. Divide by eight million bits per second to get eight seconds before protocol overhead or waiting."
+  },
+  "cf-06": {
+    "key": "cf-05",
+    "question": "Why does a text field allow ten letters yet reject ten emoji?",
+    "answer": "A visible symbol can contain several Unicode code points. Encoding those points as UTF-8 also takes a variable number of bytes. A byte limit, a code-point limit and a limit on visible symbols answer different questions."
+  },
+  "cf-07": {
+    "key": "cf-05",
+    "question": "How can deleting a one-byte file free more than one byte?",
+    "answer": "Suppose the filesystem assigns a dedicated block of 4,096 bytes. Even a one-byte payload occupies that full block. Deleting the last reference can release the block. Some filesystems pack tiny files differently, so verify the allocation policy."
+  },
+  "cf-08": {
+    "key": "cf-07",
+    "question": "What happens if two nine-bit rows share no storage byte?",
+    "answer": "Each row needs two bytes because nine bits exceed one byte. Two separately aligned rows need four bytes. Packing all eighteen bits continuously takes only three. The difference comes from where padding is inserted."
+  },
+  "cf-09": {
+    "key": "cf-03",
+    "question": "How can a circuit distinguish exactly one pressed button from at least one?",
+    "answer": "List the four pairs 00, 01, 10 and 11. Inclusive OR accepts the last three. Exclusive OR accepts only 01 and 10. The case with both buttons pressed distinguishes the two rules."
+  },
+  "cf-10": {
+    "key": "cf-09",
+    "question": "Can the same eight bits describe both 255 and −1?",
+    "answer": "Yes. With unsigned place values, eight ones add to 255. In two’s complement the top bit contributes −128 and the lower seven contribute 127. Add them to obtain −1. Interpretation belongs to the data type."
+  },
+  "cf-11": {
+    "key": "cf-03",
+    "question": "Why does one half fit exactly while one tenth generally does not?",
+    "answer": "Each binary fractional position divides by another two. A finite combination can only produce a fraction whose reduced denominator is a power of two. Ten includes a factor of five, so the expansion repeats. A fixed-size float must round it."
+  },
+  "cf-12": {
+    "key": "cf-01",
+    "question": "Why keep both an instruction position and a running total?",
+    "answer": "One tells the processor which step comes next. The other holds data for that step. A jump can change the next instruction without changing the total. Trace them in separate columns to see why a loop can revisit the same instruction with different data."
+  },
+  "cf-13": {
+    "key": "cf-12",
+    "question": "Can a processor doing fewer instructions still take longer?",
+    "answer": "Four instructions at three cycles each cost twelve cycles. Six instructions at one cycle each cost six. At equal clock rates the second job finishes in half the time. Compare total cycles before translating them into seconds."
+  },
+  "cf-14": {
+    "key": "cf-05",
+    "question": "Why is the fourth item only three strides from the start?",
+    "answer": "The first item begins at offset zero. With a stride of eight bytes the starts are 0, 8, 16 and 24. Add 24 to the base address. A stride can include padding beyond the useful data."
+  },
+  "cf-15": {
+    "key": "cf-14",
+    "question": "Why might reading byte 17 be fast immediately after byte 16?",
+    "answer": "A cache fetches a block of nearby bytes together. With aligned sixteen-byte blocks, both addresses are in the block starting at 16. Reading 15 and then 16 crosses a boundary despite the same one-byte distance."
+  },
+  "cf-16": {
+    "key": "cf-15",
+    "question": "Can a cache miss while another slot is empty?",
+    "answer": "In a direct-mapped cache each block has only one allowed slot. With two slots and a modulo rule, blocks 1 and 3 both need slot one. Alternating between them evicts useful data even while slot zero remains empty."
+  },
+  "cf-17": {
+    "key": "cf-12",
+    "question": "Why can the same program run twice with different results?",
+    "answer": "The program supplies instructions. A process is one running instance with its own execution state. Two instances may load different input files or reach different steps. Sharing the same executable does not imply sharing every variable."
+  },
+  "cf-18": {
+    "key": "cf-17",
+    "question": "Does finishing at time nine mean a job waited nine units?",
+    "answer": "Subtract arrival time first. A job arriving at two and finishing at nine spends seven units in the system. If it runs for four and never blocks on input, the remaining three are ready-queue waiting."
+  },
+  "cf-19": {
+    "key": "cf-14",
+    "question": "Why can neighboring virtual addresses point to distant physical locations?",
+    "answer": "Split an address into a page number and an offset. The mapping replaces the page number with a physical frame. Crossing a page boundary resets the offset and can select an unrelated frame. Translate each page separately."
+  },
+  "cf-20": {
+    "key": "cf-17",
+    "question": "Can the final count look reasonable after losing work?",
+    "answer": "Starting at eight, two workers can each read eight and each store nine. The expected answer is ten. Compare the shared result with a serial run and protect the entire read, change and write sequence."
+  },
+  "cf-21": {
+    "key": "cf-05",
+    "question": "Why might a thousand small reads cost more than one large read?",
+    "answer": "Assume each request costs one millisecond before transfer. A thousand serialized requests spend a second on setup. One combined request pays once. The payload is unchanged. Caching or overlap can change the observed difference."
+  },
+  "cf-22": {
+    "key": "cf-07",
+    "question": "Why can you see a filename but fail to open it?",
+    "answer": "A directory lists names. Searching that directory for a particular child is a separate permission. On an ordinary Unix path you need search permission on each directory and appropriate access to the target file as well."
+  },
+  "cf-23": {
+    "key": "cf-18",
+    "question": "Does an empty queue at the end prove every job was processed?",
+    "answer": "Start with eight arrivals. Serve three and keep at most two waiting. Three jobs are discarded. If those two later finish, the queue is empty although only five jobs finished. Track accepted, served and discarded work separately."
+  },
+  "cf-24": {
+    "key": "cf-18",
+    "question": "How does shortening a time slice affect a short job behind a long one?",
+    "answer": "With A needing eight units and B needing one, a four-unit slice lets B finish at five. A one-unit slice lets B finish at two. Both assume zero switching cost. Add switching time before deciding which schedule is preferable."
+  },
+  "cf-25": {
+    "key": "cf-21",
+    "question": "When the last bit leaves the sender, has the receiver got it yet?",
+    "answer": "Serialization ends when the final bit enters the link. That bit still travels across the medium. For one link, add its propagation delay to serialization time. Faster transmission reduces only the first part when distance and medium stay fixed."
+  },
+  "cf-26": {
+    "key": "cf-03",
+    "question": "Why do two consecutive addresses sometimes belong to different networks?",
+    "answer": "A prefix fixes a group of leading bits. A /25 in IPv4 leaves seven variable bits, making blocks of 128 addresses. Within the same /24 the last octets 127 and 128 therefore fall in different halves."
+  },
+  "cf-27": {
+    "key": "cf-25",
+    "question": "Why can reopening a page be faster even when the server does the same work?",
+    "answer": "A client may already know the server address or reuse an open connection. Cross out only the setup steps that really disappear. The new request still needs time to travel and receive its reply unless a cache serves the response."
+  },
+  "cf-28": {
+    "key": "cf-13",
+    "question": "Does a four-second bottleneck mean every item takes four seconds from start to finish?",
+    "answer": "A two-stage line taking three and four seconds finishes its first item after seven. If stages overlap, later completions can be four seconds apart. The interval describes throughput while the first item visits both stages."
+  },
+  "cf-29": {
+    "key": "cf-28",
+    "question": "If half the work cannot be split, can ten workers make a job ten times faster?",
+    "answer": "Of 100 seconds, 50 remain serial. Splitting the other 50 across ten workers gives five more seconds. The ideal speedup is 100 divided by 55, about 1.82. Even ideal workers cannot accelerate the serial half."
+  },
+  "cf-30": {
+    "key": "ma-17",
+    "question": "Why might two replicas fail together more often than expected?",
+    "answer": "If each replica independently fails one time in ten, both fail one time in a hundred on average. A shared power outage removes independence. Separate the shared event before multiplying any conditional failure probabilities."
+  },
+  "cf-31": {
+    "key": "cf-18",
+    "question": "What does p95 say about the slowest five requests in a sample of 100?",
+    "answer": "Sort the durations and take the 95th under nearest rank. At least 95 requests are at or below that value. The remaining five can be slightly slower or vastly slower. Ties can leave fewer than five strictly above it."
+  },
+  "cf-32": {
+    "key": "cf-23",
+    "question": "Where should you look when a fast operation still has high latency?",
+    "answer": "Record arrival, start and finish separately. A request arriving at two, starting at eight and finishing at nine waits six units for one unit of service. Reducing its own work can save at most one unit. Inspect earlier requests to understand the wait."
+  },
+  "cp-01-algebra-number-theory": {
+    "key": "ma-04",
+    "question": "When will two repeating events meet again?",
+    "answer": "Signals repeat every 12 and 18 seconds from a shared start. List 12, 24, 36 and 18, 36. Their first positive overlap is 36 seconds. Multiplying 12 by 18 also gives an overlap, but it counts the shared factor of six twice."
+  },
+  "cp-02-advanced-data-structures": {
+    "key": "dsa-01-arrays-pointers-window",
+    "question": "How can a prefix be stored in pieces?",
+    "answer": "In a one-based Fenwick tree, a prefix ending at index 6 can be read as the block covering 5–6 plus the block covering 1–4. Subtract the lowest set bit at each step. The indices go from 6 to 4 to 0, with no overlap."
+  },
+  "cp-03-advanced-graphs": {
+    "key": "dsa-03-trees-graphs-toposort",
+    "question": "How could an apparently final distance improve?",
+    "answer": "From S, a direct edge to A costs 2 and an edge to B costs 5. A directed edge from B to A costs −4. Going through B costs only 1. Finalizing A at 2 would miss this route, even without a cycle."
+  },
+  "cp-04-string-algorithms": {
+    "key": "dsa-02-binary-search-stack-heaps",
+    "question": "What does a partial match let you keep?",
+    "answer": "In “ababa”, the first three characters and last three are both “aba”. After matching all five, a search can retain that overlap when looking for another occurrence. Keeping all five as a fallback would leave the search in exactly the same state."
+  },
+  "cs-arch-01-computer-architecture": {
+    "key": "cf-15",
+    "question": "How can a loop with fewer arithmetic operations run more slowly?",
+    "answer": "A loop that jumps around memory can repeatedly wait for missing cache lines. A longer sequential loop may reuse nearby values. Keep the result and dataset fixed while comparing access order, then measure the effect before rewriting the algorithm."
+  },
+  "cs-net-01-computer-networks": {
+    "key": "cf-27",
+    "question": "Why can two web requests interfere with each other on a shared connection?",
+    "answer": "HTTP/2 carries separate streams inside one ordered TCP byte stream. A missing segment can hold up later bytes for both. QUIC keeps ordering within each stream, so loss affecting one stream need not block delivery on another. Both can still share congestion limits."
+  },
+  "cv-00": {
+    "key": "cf-08",
+    "question": "Can two pictures use exactly the same pixel values and show different objects?",
+    "answer": "Take a grid with three white cells. Put them in a straight line, then rearrange them into a corner. The count is unchanged while the pattern is different. A useful representation must preserve the spatial information needed by the task."
+  },
+  "cv-01": {
+    "key": "cv-00",
+    "question": "Why might a bright red patch appear blue after loading an image?",
+    "answer": "A three-number pixel needs an agreed channel order. The sequence (255, 0, 0) is red under RGB and blue under BGR. Check a known patch before converting or normalizing an entire dataset."
+  },
+  "cv-02": {
+    "key": "cv-01",
+    "question": "Why can a resized mask contain a class that was never present?",
+    "answer": "Suppose neighboring labels are zero and two. A halfway numerical blend gives one, which may name another class. Nearest-neighbor selection copies a source label directly. Apply matching geometry to both the mask and its image."
+  },
+  "cv-03": {
+    "key": "cv-01",
+    "question": "What happens to a single bright dot on a dark background?",
+    "answer": "A three-by-three average over one value of 225 and eight zeros gives 25. A median gives zero. The first spreads brightness and the second removes an isolated extreme. A real tiny object could also disappear, so inspect details after smoothing."
+  },
+  "cv-03-computer-vision-production": {
+    "key": "cv-90",
+    "question": "Which cost should a real-time detector include beyond the network call?",
+    "answer": "Time a frame from capture through decoding, resizing, inference, box selection and display. A queue between those stages can dominate delay. Compare results on the same stream and report both frame age and missed objects."
+  },
+  "cv-04": {
+    "key": "cv-03",
+    "question": "Why does a horizontal difference detect a vertical boundary?",
+    "answer": "Walk across a row from dark to bright. The largest change occurs as you cross the boundary. That direction is perpendicular to the edge itself. Reversing bright and dark reverses the signed response while preserving its magnitude."
+  },
+  "cv-05": {
+    "key": "dln-07",
+    "question": "How many output maps come from eight filters on an RGB input?",
+    "answer": "In a standard ungrouped layer each filter combines all three input channels at each position. Eight filters produce eight maps. A three-by-three filter uses 27 weights, so eight need 216 weights before biases."
+  },
+  "cv-06": {
+    "key": "cv-05",
+    "question": "Why can pooling help classification but hurt localization?",
+    "answer": "A window containing 0, 0, 0 and 9 has maximum nine regardless of which position contains it. That preserves evidence of a feature while losing its exact location. Smaller spatial maps can make precise boundaries harder to recover."
+  },
+  "cv-07": {
+    "key": "ma-06",
+    "question": "Two boxes each cover 16 square units and overlap by eight. Why is their overlap score below one half?",
+    "answer": "Intersection over union divides shared area by total covered area. The union is 16 + 16 − 8 = 24. The score is 8/24, or one third. Dividing by one box alone answers a different question."
+  },
+  "cv-08": {
+    "key": "cv-07",
+    "question": "How can 99% pixel accuracy hide total failure?",
+    "answer": "If ten of a thousand pixels are foreground, labeling everything background gets 990 right. It recovers no foreground pixels. The foreground intersection is zero while its union contains ten pixels, giving zero foreground IoU."
+  },
+  "cv-10": {
+    "key": "cv-00",
+    "question": "Which number comes first when a photo is described as 640 by 480?",
+    "answer": "Image dimensions are commonly given as width then height. An array using height, width and channels stores a color image as (480, 640, 3). The first coordinate selects a row. Use a rectangular example to expose swapped axes."
+  },
+  "cv-90": {
+    "key": "cf-32",
+    "question": "Can a detector finish inference in ten milliseconds and still show a stale result?",
+    "answer": "A frame can wait 200 milliseconds before inference and another 20 before display. Its age is then 230 milliseconds. Record the original capture timestamp and compare it with presentation time, including time spent waiting in queues."
+  },
+  "da-00": {
+    "key": "-",
+    "question": "Why might two reports disagree about how busy a shop was?",
+    "answer": "One counts five visits while another counts three distinct visitors. Both can be right if two people returned. Before examining columns, finish the sentence “One row represents…” and give the time period."
+  },
+  "da-01": {
+    "key": "py-03",
+    "question": "Why can a line with two commas contain only two fields?",
+    "answer": "A quoted name such as “Lee, Sam” contains a comma that belongs to the value. A CSV parser respects quoting. Splitting blindly would shift the remaining fields and could place an amount in the wrong column."
+  },
+  "da-02": {
+    "key": "da-01",
+    "question": "Should two identical purchases be deleted as duplicates?",
+    "answer": "Compare order identifiers and collection times. Two distinct orders may happen to contain the same item at the same price. Repeated imports of the same order need a different rule. Record how many rows each rule removes."
+  },
+  "da-03": {
+    "key": "da-02",
+    "question": "Why calculate revenue before grouping orders?",
+    "answer": "Two pens at 3 each and one book at 10 give 2 × 3 + 1 × 10 = 16. Multiplying the combined quantity by the combined prices gives 39. That calculation invents combinations that nobody bought."
+  },
+  "da-04": {
+    "key": "ma-21",
+    "question": "How can a single delay change the story told by an average?",
+    "answer": "For 2, 3 and 25 minutes the mean is 10 and the median is 3. The mean matters for total staffing time. The median describes the middle experience. Report the slow case too if a missed deadline matters."
+  },
+  "da-05": {
+    "key": "da-04",
+    "question": "Why does averaging daily percentages sometimes misstate the weekly result?",
+    "answer": "Monday converts one visitor out of two and Tuesday converts nine out of 98. The combined rate is ten out of 100. Averaging the two percentages gives each day equal importance despite very different numbers of visitors."
+  },
+  "da-06": {
+    "key": "da-05",
+    "question": "When can attaching customer names double your revenue?",
+    "answer": "An order worth 20 joins to two customer rows with the same key. The joined table now shows 20 twice. Check uniqueness on the lookup side, compare row counts and reconcile totals before trusting the result."
+  },
+  "da-07": {
+    "key": "da-03",
+    "question": "Do three rows always represent three days?",
+    "answer": "Readings on Monday, Tuesday and Friday span five calendar days. A rolling window of three rows can include Monday even on Friday. A time-based window may exclude Monday. Decide whether absent days are missing observations or genuine zeros."
+  },
+  "da-08": {
+    "key": "da-04",
+    "question": "Why show group sizes next to a bar chart?",
+    "answer": "One success from one visitor gives 100%. Ninety successes from a hundred give 90%. The taller bar has much less evidence behind it. Include counts and show uncertainty when readers must choose between the groups."
+  },
+  "da-10": {
+    "key": "ma-02",
+    "question": "What does a reliable bus mean in a dataset?",
+    "answer": "Define late as more than five minutes after the scheduled time at a particular stop. Specify whether cancellations count and which trips enter the denominator. Exactly five minutes is a useful test case for the rule."
+  },
+  "da-90": {
+    "key": "da-07",
+    "question": "Why can today’s timestamp hide a missing day?",
+    "answer": "A source can deliver Tuesday while Monday is still absent. Checking only the newest event sees Tuesday. Compare the expected intervals with completed ones and stop the verified cutoff at the first gap."
+  },
+  "dbms-01-modeling-normalization": {
+    "key": "da-06",
+    "question": "Where should a student’s grade live if one student takes many courses?",
+    "answer": "A grade describes a particular enrollment. Put the student and course identifiers together on an enrollment record. Include a term or attempt when repeats are allowed. Ask which facts would change if only one enrollment were corrected."
+  },
+  "dbms-02-advanced-sql": {
+    "key": "da-05",
+    "question": "Why can a total double after a perfectly valid join?",
+    "answer": "One sale worth 30 links to two tags. Joining gives two rows carrying 30. Adding them produces 60 even though the original payment was 30. Decide whether a row should represent a sale or a sale-tag pair before aggregating."
+  },
+  "dbms-03-indexing-query-opt": {
+    "key": "da-03",
+    "question": "Why might a database ignore an index you just built?",
+    "answer": "An index is a separate route to matching rows. If almost every row qualifies, visiting the table through many index entries can cost more than reading it once. Compare estimated and actual row counts on typical inputs before choosing a plan."
+  },
+  "dbms-04-acid-mvcc-wal": {
+    "key": "cf-20",
+    "question": "What should happen if the second half of a transfer fails?",
+    "answer": "A debit and its matching credit belong in one transaction. A rollback should undo the debit if the credit fails before commit. Isolation addresses what concurrent transactions can observe. Durability concerns what survives after commit."
+  },
+  "dbms-05-nosql-distributed-db": {
+    "key": "cf-30",
+    "question": "Why can storing three copies still produce a stale read?",
+    "answer": "A write reaches replicas A and B while C is delayed. Reading only C returns the earlier value. Reading two replicas forces an overlap with A or B under fixed membership. The system still needs rules for deciding which version wins."
+  },
+  "dbsql-01-sql-foundations-joins-filtering": {
+    "key": "da-06",
+    "question": "Why might a missing match still produce a row?",
+    "answer": "Ana has two orders and Bo has none. A left join starting from customers yields two Ana rows and one Bo row with missing order fields. Counting all rows gives three. Counting non-null order identifiers gives two. Decide which quantity you intend to measure."
+  },
+  "dbsql-02-schema-design-constraints-modeling": {
+    "key": "dbsql-01-sql-foundations-joins-filtering",
+    "question": "What rule survives two simultaneous signups?",
+    "answer": "Two requests both check whether the same email is free before either writes. Both checks can pass. A unique constraint on the chosen normalized value lets the database enforce the rule at write time. Handle the conflicting insert with a useful response."
+  },
+  "dbsql-03-aggregations-ctes-subqueries": {
+    "key": "dbsql-01-sql-foundations-joins-filtering",
+    "question": "Which rows reach the group calculation?",
+    "answer": "A shop has paid orders of 8 and 12 plus a canceled order of 50. Keep paid rows first, then sum to 20. A condition requiring totals above 25 now rejects the shop. Including canceled rows would have changed the answer to 70."
+  },
+  "dbsql-04-window-functions-analytics": {
+    "key": "dbsql-03-aggregations-ctes-subqueries",
+    "question": "Why can a total appear next to every row?",
+    "answer": "For two purchases of 3 and 7, grouping by customer gives one total of 10. A window sum over the whole customer partition keeps both purchases and puts 10 beside each. Adding an ordering and a running frame can instead produce 3 then 10."
+  },
+  "dbsql-05-indexing-explain-query-tuning": {
+    "key": "dbsql-01-sql-foundations-joins-filtering",
+    "question": "Why use an exclusive upper time boundary?",
+    "answer": "For January, include timestamps from the start of January up to but excluding the start of February in the chosen time zone. This includes fractional seconds on the last day. Adjacent months meet without overlap and the indexed timestamp can be compared directly."
+  },
+  "dbsql-06-transactions-locking-migrations-scaling": {
+    "key": "dbsql-02-schema-design-constraints-modeling",
+    "question": "What happens after a worker releases its lock?",
+    "answer": "Worker A locks job 1. Worker B skips it and takes job 2. If A commits without changing job 1’s pending status, another worker can claim it again. Record the claim in the same transaction and plan recovery for abandoned work."
+  },
+  "dl-02-deep-learning-internals": {
+    "key": "dln-05",
+    "question": "Why might an early layer receive almost no training signal?",
+    "answer": "Suppose five consecutive local derivatives are each 0.2 along one path. Their product is 0.00032. A small signal at the output becomes even smaller there. Inspect gradient magnitudes across layers and remember that other paths may contribute."
+  },
+  "dln-00": {
+    "key": "ma-05",
+    "question": "What does a neuron learn in a one-input price model?",
+    "answer": "Suppose delivery costs 4 plus 2 per kilometer. The weight two sets the slope and the bias four sets the starting value. Training adjusts these numbers using examples. An activation function can then change how the score becomes an output."
+  },
+  "dln-01": {
+    "key": "ma-11",
+    "question": "How many scores come from three examples and two output units?",
+    "answer": "Each example produces one score per unit. Three rows and two units give six scores in a 3 by 2 array. The same weights are reused for every row. Changing batch size does not create new parameters."
+  },
+  "dln-02": {
+    "key": "dln-00",
+    "question": "Why can two straight-line layers still be just one straight line?",
+    "answer": "Apply 2x + 1 and then multiply by three and add four. Expanding gives 6x + 7. Inserting a function that clips negative values to zero introduces a bend. That bend cannot generally be absorbed into one straight line."
+  },
+  "dln-03": {
+    "key": "ma-04",
+    "question": "Why can a negative logit still win?",
+    "answer": "A logit is a score before normalization. Among −2, −5 and −7 the first is largest. Softmax exponentiates and divides by the sum, preserving that ordering. Subtracting the maximum first keeps the exponentials manageable."
+  },
+  "dln-04": {
+    "key": "dln-03",
+    "question": "Why punish a confident mistake more than an uncertain one?",
+    "answer": "If the true class receives probability one half, negative natural log loss is about 0.69. At one hundredth it is about 4.61. Either prediction can be wrong, but the second assigns far less probability to the observed event."
+  },
+  "dln-05": {
+    "key": "ma-27",
+    "question": "How does an earlier weight receive feedback about a final error?",
+    "answer": "If changing a weight by a small amount changes a score three times as much and the loss changes twice as fast as that score, the local loss derivative is six. Multiply along each path and add contributions when paths meet."
+  },
+  "dln-06": {
+    "key": "ma-30",
+    "question": "Why do two mini-batches suggest different directions?",
+    "answer": "Each batch estimates a gradient from a different subset of examples. A difficult group can pull the update in another direction. Compare a moving trend over several steps and check the learning rate before treating one increase as failure."
+  },
+  "dln-07": {
+    "key": "ma-10",
+    "question": "What makes a filter reusable across an image?",
+    "answer": "Consider the pair of weights −1 and 1. Applied to 3 and 8 they give five. Applied to 8 and 3 they give −5. Sliding the same weights detects a directional change at multiple positions without learning separate rules for each pixel."
+  },
+  "dln-08": {
+    "key": "mlc-02",
+    "question": "Why save the model from an earlier epoch?",
+    "answer": "One epoch is a pass through the training set. If validation loss falls from 0.6 to 0.4 and then rises to 0.5, the middle checkpoint has the lowest observed validation loss. Save a real copy before later updates change it."
+  },
+  "dln-10": {
+    "key": "ma-09",
+    "question": "Why can one feature outweigh several others?",
+    "answer": "Inputs (2, 5) with weights (4, −1) contribute eight and −5. The final score is three. A negative contribution lowers the total. Rescaling a feature without adjusting its weight changes that balance."
+  },
+  "dln-90": {
+    "key": "dln-06",
+    "question": "Why measure training memory after a complete update?",
+    "answer": "The first forward pass can fit while backward computation adds gradients and the first optimizer step allocates state. Measure the peak across all three phases. Repeat at another batch size to separate fixed costs from costs per example."
+  },
+  "dsa-01-arrays-pointers-window": {
+    "key": "py-06",
+    "question": "Why start a running total with zero?",
+    "answer": "For values 4, 2, 7, write totals before any values and after each one. They are 0, 4, 6, 13. The last two values sum to 13 − 4 = 9. The initial zero lets the same subtraction handle ranges starting at the first value."
+  },
+  "dsa-02-binary-search-stack-heaps": {
+    "key": "dsa-01-arrays-pointers-window",
+    "question": "How can one check eliminate several candidates?",
+    "answer": "For sorted values 2, 5, 8, 11, seek the first value at least 7. Testing 5 eliminates it and everything smaller. Testing 8 qualifies it, but keep it as a candidate while ruling out earlier positions. The boundary is index 2 when counting from zero."
+  },
+  "dsa-03-trees-graphs-toposort": {
+    "key": "py-09",
+    "question": "How do you turn prerequisites into an order?",
+    "answer": "Drawing arrows from requirements to lessons, let A and B both point to C. C starts with two incoming arrows. Finishing A leaves one. Finishing B leaves zero, so C can now enter the ready list. Leftover blocked nodes warrant a cycle check."
+  },
+  "dsa-04-backtracking-tries-bits": {
+    "key": "py-06",
+    "question": "How much work can an early rejection save?",
+    "answer": "Build four-bit strings without consecutive ones. Once the first two positions are 11, all four possible endings fail. Stop that branch immediately. This shortcut works because appending characters cannot undo the violation already present."
+  },
+  "dsa-05-dynamic-programming-masterclass": {
+    "key": "dsa-04-backtracking-tries-bits",
+    "question": "How can a smaller answer help with stairs?",
+    "answer": "With moves of one or two steps, there are three ways to reach step three and two ways to reach step two. Every path to four ends with one move from three or a double move from two. Add 3 + 2 because no path belongs to both groups."
+  },
+  "eu-01-dach-nl-job-market": {
+    "key": "swe-05",
+    "question": "How do you distinguish a hiring requirement from a guess?",
+    "answer": "Imagine two postings in the same city. One explicitly requires German for customer calls. The other says only that the team is international. Record the first requirement and mark the second unknown. Ask about daily meetings and written work before drawing a conclusion."
+  },
+  "eu-02-technical-communication-portfolio": {
+    "key": "swe-13",
+    "question": "What would let someone repeat a demonstration?",
+    "answer": "Imagine your example says “the parser works.” Give a small input such as two valid rows and one malformed row. State the command, environment and expected result of two accepted and one rejected. A reader can now distinguish installation problems from a behavior change."
+  },
+  "fastapi-01-foundations-routing-pydantic": {
+    "key": "py-08",
+    "question": "Why can a valid path lead to a validation error?",
+    "answer": "A route with a user identifier placeholder can match the text “me”. If that route is selected first and expects an integer, conversion fails. Declare the fixed path first so it reaches its own handler. Test both “me” and a numeric identifier."
+  },
+  "fastapi-02-dependency-injection-architecture": {
+    "key": "fastapi-01-foundations-routing-pydantic",
+    "question": "Which objects can two requests safely share?",
+    "answer": "Picture a pool of reusable database connections and two concurrent requests. Each can borrow a connection from the same pool while keeping its own transaction state. Return borrowed resources when the request finishes and close the pool when that worker shuts down."
+  },
+  "fastapi-03-async-sqlalchemy-alembic": {
+    "key": "fastapi-02-dependency-injection-architecture",
+    "question": "What does waiting cost the event loop?",
+    "answer": "Two requests arrive together. One waits 500 ms for another service. A blocking call holds the event loop for that interval. An asynchronous client that yields while waiting gives the loop a chance to handle the other request. The remote service still takes 500 ms."
+  },
+  "fastapi-04-auth-security-middleware": {
+    "key": "fastapi-01-foundations-routing-pydantic",
+    "question": "Why separate identity from permission?",
+    "answer": "A reader signs in successfully and asks to delete a report. The server knows who is asking. It still needs a decision about that reader, this report and the delete operation. An authenticated reader without that permission will ordinarily receive a 403 response."
+  },
+  "fastapi-05-background-queues-websockets-caching": {
+    "key": "sd-02-load-balancing-caching",
+    "question": "Why spread expiry times over a small interval?",
+    "answer": "Imagine 600 keys loaded together with the same lifetime. Assigning independent random expiry offsets across 60 seconds spreads expirations to about ten per second on average. Bursts remain possible. Many readers of a single hot key may still need a shared refresh."
+  },
+  "fastapi-06-testing-observability-production": {
+    "key": "mlops-02-docker-kubernetes-gpu",
+    "question": "Would restarting this process help?",
+    "answer": "Imagine the database is unavailable for a minute while the API process is responsive. Restarting the API cannot repair the database. Test whether the process needs restarting separately from whether this instance should receive traffic for operations that depend on the database."
+  },
+  "gpu-01-architecture-memory-hierarchy": {
+    "key": "cf-16",
+    "question": "Why does address order matter to a GPU?",
+    "answer": "Imagine fetching one shelf at a time. Eight readers asking for adjacent books may share a fetch. Eight asking for books on different shelves need more trips. On a GPU, count the memory regions touched by neighboring threads, including any boundary crossings."
+  },
+  "gpu-02-roofline-model": {
+    "key": "gpu-01-architecture-memory-hierarchy",
+    "question": "How do bytes limit arithmetic speed?",
+    "answer": "If memory supplies 100 GB each second and each byte enables two operations, the bandwidth bound is 200 billion operations per second. Reusing each byte twice raises that bound to 400 billion. The processor’s own compute limit can still be lower."
+  },
+  "gpu-03-kernel-opt-flashattention-quant": {
+    "key": "gpu-02-roofline-model",
+    "question": "What traffic disappears when two operations fuse?",
+    "answer": "One operation writes a temporary array of 1,000 four-byte values. The next reads it. Keeping those values locally could avoid 8,000 bytes of logical traffic. Measure the result because caches may already help and additional local storage can reduce parallelism."
+  },
+  "gpu-04-serving-vllm-trt-cpp": {
+    "key": "gpu-02-roofline-model",
+    "question": "Which part of two prompts can be shared?",
+    "answer": "Two prompts begin with the same 500 tokens and end with different questions. With compatible model settings, a prefix cache can reuse work on that opening. Once the prompts diverge, later matching words can have different histories and need different representations."
+  },
+  "iv-01-resume-job-search": {
+    "key": "swe-13",
+    "question": "Which details make a performance claim checkable?",
+    "answer": "Suppose a batch fell from 40 to 30 minutes after you changed a query. That saves 10 of 40 minutes, or 25%. State the dataset size and what you personally changed. Only use numbers you can support with a comparable measurement."
+  },
+  "iv-02-coding-interview-execution": {
+    "key": "dsa-01-arrays-pointers-window",
+    "question": "Why look up a complement before storing the current value?",
+    "answer": "For target 8 and input 4, 4, the first 4 has no earlier partner. Store its index. At the second 4 the lookup finds index zero. Looking up after inserting could pair the first element with itself."
+  },
+  "iv-03-system-design-execution": {
+    "key": "sd-01-request-lifecycle",
+    "question": "What does a daily total hide?",
+    "answer": "8,640,000 requests per day divided by 86,400 seconds gives 100 per second on average. A peak ten times higher needs capacity for 1,000 per second. Label that multiplier as an assumption until a traffic trace supports it."
+  },
+  "iv-04-behavioral-star-negotiation": {
+    "key": "swe-05",
+    "question": "How do you explain a team decision fairly?",
+    "answer": "Try describing a delayed release. Separate the shared goal from your own recommendation, the evidence behind it and what happened next. If several changes happened together, explain what you observed and which effects you cannot attribute to your decision alone."
+  },
+  "lc-01-overview-models-tools": {
+    "key": "py-08",
+    "question": "What does it mean to call a tool?",
+    "answer": "Think of a tool request as a filled form. The model suggests looking up order 42. Your program checks the fields and whether this customer can see that order, performs the lookup, and supplies the result. The suggestion alone does no work."
+  },
+  "lc-02-langgraph-state-cycles": {
+    "key": "lc-01-overview-models-tools",
+    "question": "How do you follow a graph on paper?",
+    "answer": "Write the draft and two remaining retries on a card. A failed check sends the card back for revision and reduces the count to one. Another retry leaves zero. If validation still fails, end with a clear request for help."
+  },
+  "lc-03-persistence-hitl-streaming": {
+    "key": "lc-02-langgraph-state-cycles",
+    "question": "Where does a resumed workflow pick up?",
+    "answer": "Suppose a node sends a reminder and then pauses for approval. Resuming can run the node from its beginning, sending a second reminder. Separate the send into a completed step and give it a stable identifier so a repeated attempt has one effect."
+  },
+  "lc-04-multi-agent-deep-agents": {
+    "key": "lc-02-langgraph-state-cycles",
+    "question": "When does splitting work save time?",
+    "answer": "Two independent lookups take two and three seconds. Running together takes roughly three seconds plus coordination. A one-second comparison needs both results, so the earliest finish is around four seconds. Draw the dependencies before assigning agents."
+  },
+  "llm-exp-01-decoding-speculative": {
+    "key": "nlp-08",
+    "question": "When does a smaller draft model actually save time?",
+    "answer": "A draft proposes several tokens and a larger model verifies them together. Frequent disagreements shorten the accepted prefix and waste draft work. Measure accepted tokens per verification and total time. For sampling, preserving the target distribution requires a correct acceptance and correction rule."
+  },
+  "llm-exp-02-multimodal-vlms": {
+    "key": "cv-10",
+    "question": "Why might a model read a large heading but miss a small invoice number?",
+    "answer": "Resizing an entire page into a small grid can merge the strokes of a digit. Preserving more image detail increases the visual input cost. Compare a whole-page view with a focused crop and test whether the exact number can be recovered."
+  },
+  "llm-exp-03-benchmarks-hallucination": {
+    "key": "mlc-02",
+    "question": "Why include questions whose answers are absent from the documents?",
+    "answer": "A system that always produces a confident response can look good when every test is answerable. Add known missing cases and score whether it admits uncertainty. Track incorrect refusals separately so silence cannot win every test."
+  },
+  "ma-01": {
+    "key": "-",
+    "question": "Why is 3 − 8 different from 8 − 3?",
+    "answer": "Start at the first number and move left by the second. Three steps above zero followed by eight steps left lands at −5. Reversing the order gives 5. Subtraction records direction as well as distance."
+  },
+  "ma-02": {
+    "key": "ma-01",
+    "question": "Which is larger, 30% of 40 or 20% of 70?",
+    "answer": "Convert each rate to a fraction of its own whole. Thirty hundredths times 40 gives 12. Twenty hundredths times 70 gives 14. Compare those counts when the question concerns quantities rather than rates."
+  },
+  "ma-03": {
+    "key": "ma-01",
+    "question": "Why divide both sides of an equation by the same number?",
+    "answer": "In 3x = 15 the left side counts three equal copies. Dividing both sides by three leaves one copy worth five. Check by substituting it back. The divisor must be nonzero for the operation to preserve information."
+  },
+  "ma-04": {
+    "key": "ma-03",
+    "question": "What question does a logarithm answer that division cannot answer directly?",
+    "answer": "To reach 81 from one by repeated multiplication by three, list 3, 9, 27 and 81. Four factors were used. The base-three logarithm records that exponent. Dividing 81 by three instead gives the preceding value."
+  },
+  "ma-05": {
+    "key": "ma-03",
+    "question": "Can a graph fall while all its values are positive?",
+    "answer": "From (1, 8) to (3, 4), height changes by −4 as the input increases by two. The slope is −2. The sign of the height tells where the graph is. The sign of the slope tells how it changes."
+  },
+  "ma-06": {
+    "key": "ma-01",
+    "question": "Why count two lists separately before combining them?",
+    "answer": "If Ana and Ben attend morning class and Ben and Cam attend evening class, there are four attendances but three people. Ben belongs to the intersection. Subtract his extra appearance once to get the size of the union."
+  },
+  "ma-07": {
+    "key": "ma-06",
+    "question": "Why does choosing two people from five give ten pairs?",
+    "answer": "Choose a first person in five ways and a second in four. This counts Ana with Ben and Ben with Ana separately. Each unordered pair appears exactly twice, so divide twenty by two. Keep twenty when the roles differ."
+  },
+  "ma-08": {
+    "key": "ma-05",
+    "question": "Which plan is cheaper before and after a crossing?",
+    "answer": "Compare a fee of 6 plus 3 per use with 14 plus 1 per use. The first starts eight units cheaper but loses two units of advantage per use. They tie at four. Check three and five uses to verify the direction."
+  },
+  "ma-09": {
+    "key": "ma-04",
+    "question": "How can a point and a displacement both be written as (3, 4)?",
+    "answer": "A point locates a destination relative to an origin. A displacement describes a change. Applying the change (3, 4) to (2, 1) reaches (5, 5). The displacement still has length five regardless of the starting point."
+  },
+  "ma-10": {
+    "key": "ma-09",
+    "question": "How can two nonzero vectors produce a dot product of zero?",
+    "answer": "Multiply matching components of (2, 1) and (1, −2). The products two and −2 cancel. In Euclidean coordinates the vectors meet at a right angle. Cancellation here tells us about direction, not the size of either vector."
+  },
+  "ma-11": {
+    "key": "ma-10",
+    "question": "Why can a matrix with three rows turn two inputs into three numbers?",
+    "answer": "Each row acts as its own rule. For inputs 4 and 2, rows (1, 0), (0, 1) and (1, 1) produce 4, 2 and 6. Every rule uses the same two inputs. The three answers need not be independent."
+  },
+  "ma-12": {
+    "key": "ma-11",
+    "question": "Why does the rightmost matrix act first on a column vector?",
+    "answer": "Read ABx as A applied to the result of Bx. If B turns a pair into three numbers, A must accept three inputs. This explains the matching inner dimensions and why reversing the order can make the product undefined."
+  },
+  "ma-13": {
+    "key": "ma-11",
+    "question": "What information disappears when both output rows are identical?",
+    "answer": "If both rows compute x + y, the points (1, 3) and (2, 2) both become (4, 4). Every output lies on a line. Rank one describes that surviving direction, and zero determinant records the loss of area."
+  },
+  "ma-14": {
+    "key": "ma-13",
+    "question": "Do two equations always determine two unknowns?",
+    "answer": "The equations x + y = 6 and 2x + 2y = 12 describe the same line. Subtract twice the first and only 0 = 0 remains. Changing 12 to 13 instead creates a contradiction. Independence matters more than the number of equations."
+  },
+  "ma-15": {
+    "key": "ma-12",
+    "question": "Can multiplying a vector by a matrix reverse its direction and still leave it an eigenvector?",
+    "answer": "A nonzero vector qualifies when the result is a scalar multiple of it. Mapping (1, 2) to (−3, −6) gives the multiplier −3. A second application multiplies by −3 again, producing nine times the original."
+  },
+  "ma-16": {
+    "key": "ma-10",
+    "question": "How can you check a projection without repeating its calculation?",
+    "answer": "Subtract the projected point from the target. The leftover displacement should be perpendicular to the line. Its dot product with the line direction must be zero. Also verify that the candidate actually lies on the line."
+  },
+  "ma-17": {
+    "key": "ma-02",
+    "question": "Why does at least one include a pair of successes?",
+    "answer": "For two fair independent flips the outcomes are HH, HT, TH and TT. Three contain a head. Counting only HT and TH answers exactly one. Checking the complement TT is an easy way to include HH once."
+  },
+  "ma-18": {
+    "key": "ma-17",
+    "question": "Why does knowing the die roll is even change the chance of six?",
+    "answer": "The possible faces shrink to 2, 4 and 6. For a fair die those three remain equally likely, so the chance becomes one third. Conditioning changes the population over which probabilities must sum to one."
+  },
+  "ma-19": {
+    "key": "ma-18",
+    "question": "A detector finds nine of ten defects. Are nine of ten alerts genuine?",
+    "answer": "You need the number of false alerts as well. If 21 good items also trigger the alarm, there are 30 alerts and only nine defects among them. The probability of a defect given an alert is 30%. The original 90% used a different denominator."
+  },
+  "ma-20": {
+    "key": "ma-17",
+    "question": "Can a fair game have a positive chance of losing money?",
+    "answer": "A fair coin pays three units on heads and costs three on tails. Each contributes half its signed amount, giving an expected net gain of zero. Individual outcomes still differ by six units. Fairness here refers to the average net gain."
+  },
+  "ma-21": {
+    "key": "ma-20",
+    "question": "Why square deviations before averaging them?",
+    "answer": "For measurements 3 and 7 the mean is five. The deviations −2 and 2 sum to zero despite their spread. Squaring gives four twice, so population variance is four and standard deviation is two in the original units."
+  },
+  "ma-22": {
+    "key": "ma-07",
+    "question": "Why multiply a sequence probability by a combination count?",
+    "answer": "In three independent trials, a single success can fall first, second or third. With the same success rate p each order weighs p times (1 − p)². The orders are disjoint, so their combined probability is three times that amount."
+  },
+  "ma-23": {
+    "key": "ma-21",
+    "question": "Do more measurements make individual readings less variable?",
+    "answer": "Individual readings may keep the same spread. Independent averages fluctuate less. If the population standard deviation is six, a mean of nine has standard error two. A mean of 36 has standard error one. Both still sample the same population."
+  },
+  "ma-24": {
+    "key": "ma-23",
+    "question": "A test reports an improvement of three points with a margin of five. What can you conclude?",
+    "answer": "The interval extends from −2 to 8 percentage points. It includes both harm and benefit. A positive estimate alone does not settle the decision. Check how the interval was constructed and how large a change would matter."
+  },
+  "ma-25": {
+    "key": "ma-05",
+    "question": "Why inspect inputs on both sides of a missing point?",
+    "answer": "A formula can approach one value from the left and a different one from the right. A single two-sided limit requires agreement. Values exactly at the target are a separate question and cannot repair a jump."
+  },
+  "ma-26": {
+    "key": "ma-25",
+    "question": "How does a slope over an interval become a slope at one point?",
+    "answer": "For x² compare inputs 1 and 1 + h. The output difference is 2h + h². Divide by the nonzero input change h to get 2 + h. Let h approach zero after simplifying and the slope approaches two."
+  },
+  "ma-27": {
+    "key": "ma-26",
+    "question": "Where does the extra factor in the chain rule come from?",
+    "answer": "For (4x + 1)², a tiny change in x produces four times that change inside the square. At x = 1 the inside is five, where squaring has slope ten. Multiply the two local rates to obtain forty."
+  },
+  "ma-28": {
+    "key": "ma-25",
+    "question": "Why does the area under a speed graph represent distance?",
+    "answer": "For constant speed, multiply speed by time. At three meters per second for two seconds that rectangle gives six meters. When speed varies, narrow rectangles use shorter intervals. Their limiting sum accounts for the changing speed."
+  },
+  "ma-29": {
+    "key": "ma-26",
+    "question": "How can one surface have several slopes at the same location?",
+    "answer": "Moving east can be uphill while moving north is downhill. A partial derivative measures one coordinate change with the other coordinates fixed. For a differentiable surface, combine those rates with the components of a unit direction to get its slope."
+  },
+  "ma-30": {
+    "key": "ma-29",
+    "question": "Why subtract the gradient instead of adding it?",
+    "answer": "The gradient points along steepest local increase in Euclidean coordinates. At w = 1 the derivative of (w − 3)² is −4. Subtracting one quarter of that moves to two. Loss falls from four to one. Check actual loss because a large step can overshoot."
+  },
+  "ma-31": {
+    "key": "ma-27",
+    "question": "Why does a single large miss matter so much in squared loss?",
+    "answer": "An error of four contributes sixteen. Four errors of one contribute only four in total. Both sets have the same total absolute error. Squaring changes what the model prioritizes, so inspect unusual observations before interpreting the fit."
+  },
+  "ma-32": {
+    "key": "ma-31",
+    "question": "Why compute both parameter updates before changing either one?",
+    "answer": "The two derivatives describe the same point on the loss surface. Replacing the slope before computing the intercept derivative changes the predictions halfway through. Save the errors once, compute both derivatives from them and then update the pair."
+  },
+  "ml-01-classical-ml-eval-shap": {
+    "key": "mlc-07",
+    "question": "Can an explanation of a prediction prove what would happen if a feature changed in real life?",
+    "answer": "An attribution method describes the fitted model relative to a baseline. A neighborhood feature can receive a large contribution because it tracks another variable. That does not establish causation. Check performance on held-out groups before relying on explanations."
+  },
+  "mlc-00": {
+    "key": "da-00",
+    "question": "Has a program learned a rule if it remembers every training answer?",
+    "answer": "It can look up old examples without handling any new ones. Reserve unseen examples, define a simple comparison rule and check which approach makes fewer errors. The split should resemble how future examples arrive."
+  },
+  "mlc-01": {
+    "key": "mlc-00",
+    "question": "Why compare a delivery predictor with a constant answer?",
+    "answer": "A constant such as the training median requires no information about the next trip. If a complex model has larger absolute errors on the same unseen trips, it has not earned its extra cost. Choose the baseline to match your error measure."
+  },
+  "mlc-02": {
+    "key": "mlc-01",
+    "question": "Can an innocent-looking average reveal a test result?",
+    "answer": "Suppose missing training prices are filled using an average computed over the entire table. Future prices influenced the training input. Split first, estimate the replacement from training rows and reuse that value unchanged on validation rows."
+  },
+  "mlc-03": {
+    "key": "ma-05",
+    "question": "What does a residual show that a fitted line hides?",
+    "answer": "A line predicts 12 minutes for one trip that took 15. Using observed minus predicted, the residual is +3, an underestimate. Plot signed residuals against distance. A curve suggests a straight line has missed a pattern."
+  },
+  "mlc-04": {
+    "key": "mlc-02",
+    "question": "How can a prediction change while the model stays fixed?",
+    "answer": "A model estimates 0.42. A rule requiring at least 0.50 rejects the case, while a rule requiring 0.40 accepts it. The estimate stayed the same. Choose the decision threshold on separate validation cases."
+  },
+  "mlc-05": {
+    "key": "ma-09",
+    "question": "Why should centimeters and kilograms be considered before finding neighbors?",
+    "answer": "Changing meters to centimeters multiplies numerical differences by 100. Squared distances then multiply that contribution by 10,000. Choose suitable units or learn a scale from training data so formatting alone does not determine who is nearby."
+  },
+  "mlc-06": {
+    "key": "mlc-02",
+    "question": "Can adding more trees fix a label copied into a feature?",
+    "answer": "Every tree can exploit the same shortcut. Averaging trees reduces some variation between fits, but leakage remains. Rebuild features using only information available at prediction time before comparing forest sizes."
+  },
+  "mlc-07": {
+    "key": "ma-18",
+    "question": "What is the difference between ten alerts and ten true cases?",
+    "answer": "If six alerts are correct out of ten raised, precision is 60%. If there were fifteen true cases in all, recall is six out of fifteen, or 40%. Write the population under each fraction before calculating."
+  },
+  "mlc-08": {
+    "key": "mlc-05",
+    "question": "If cluster 1 becomes cluster 2 tomorrow, did the groups change?",
+    "answer": "Cluster numbers are names assigned by the algorithm. Compare memberships or match centers across runs. A label swap can leave all pairwise groupings unchanged. A point moving to another group is a different kind of change."
+  },
+  "mlc-10": {
+    "key": "da-01",
+    "question": "What breaks if labels and inputs are sorted separately?",
+    "answer": "Imagine a light apple followed by a heavy melon. Sort the masses in reverse while leaving the names alone and the examples teach the opposite association. Keep a stable record key and apply one shared ordering."
+  },
+  "mlc-90": {
+    "key": "mlc-07",
+    "question": "Can the model making fewer mistakes cost more?",
+    "answer": "Suppose one missed case costs 20 and a false alarm costs two. One miss costs more than six false alarms. Calculate the total on the same validation cases for each threshold, then check whether the chosen rule holds on new cases."
+  },
+  "mlops-01-tracking-registry-dvc": {
+    "key": "mlc-02",
+    "question": "Can a model name identify an experiment?",
+    "answer": "On Monday the label “current” points to version 7. By Tuesday it points to 8. To investigate Monday’s error, retrieve the version recorded for that prediction together with preprocessing, data revision and configuration. Following today’s label would test the wrong system."
+  },
+  "mlops-02-docker-kubernetes-gpu": {
+    "key": "mlops-01-tracking-registry-dvc",
+    "question": "When is a running service ready to serve?",
+    "answer": "The process starts in two seconds, then takes forty more to load weights. Sending traffic at second three tests an incomplete service. Keep traffic away until initialization succeeds and allow adequate startup time before treating a slow launch as failure."
+  },
+  "mlops-03-monitoring-drift-otel": {
+    "key": "mlops-01-tracking-registry-dvc",
+    "question": "What can you learn before the labels arrive?",
+    "answer": "The fraction of night photos doubles while overall traffic stays flat. You can measure that shift immediately. To tell whether predictions got worse, sample both day and night photos for labeling and compare errors within each group and across the new mix."
+  },
+  "mlops-04-distributed-training": {
+    "key": "ma-02",
+    "question": "Why can two workers disagree with the full batch?",
+    "answer": "One worker averages two values of 1. Another averages six values of 3. Averaging their means gives 2. Counting examples gives (2 × 1 + 6 × 3) / 8 = 2.5. The same weighting issue arises for gradients of averaged losses."
+  },
+  "mojo-01-systems-ownership": {
+    "key": "gpu-01-architecture-memory-hierarchy",
+    "question": "Why try a length that does not fit the vector width?",
+    "answer": "With eight values processed together, length 16 uses two full groups. Length 17 leaves one value. Trace which indices the last operation reads and writes. A scalar remainder or a correctly masked operation handles the last item without accessing an eighteenth."
+  },
+  "nlp-00": {
+    "key": "ma-06",
+    "question": "Can two sentences have identical word sets and opposite meanings?",
+    "answer": "“Dogs chase cats” and “Cats chase dogs” use the same three words after lowercasing. A set cannot tell which animal did the chasing. Use this pair as a quick test before trusting a similarity method for meaning."
+  },
+  "nlp-01": {
+    "key": "nlp-00",
+    "question": "Why does a token with ID 500 carry no more weight than one with ID 5?",
+    "answer": "An ID is an address in a vocabulary. It selects a stored representation. Swapping the IDs and the corresponding stored rows can leave the computation unchanged. Treating the IDs as ordinary measurements invents a distance."
+  },
+  "nlp-02": {
+    "key": "nlp-01",
+    "question": "Why can two phrases of equal length consume different token budgets?",
+    "answer": "A tokenizer may represent a frequent phrase with a few stored pieces but split an unfamiliar identifier many times. Count the actual encoded tokens including special markers. Spaces and punctuation can affect the result."
+  },
+  "nlp-03": {
+    "key": "nlp-01",
+    "question": "Why might a rare error code outrank the word system in a search?",
+    "answer": "In a collection of 100 documents, a term found in all 100 distinguishes little. A code found in two narrows the candidates. Inverse document frequency weights terms by how widespread they are. Repetition within one document is a separate count."
+  },
+  "nlp-04": {
+    "key": "ma-10",
+    "question": "What information does cosine similarity ignore?",
+    "answer": "Vectors (1, 2) and (3, 6) point in the same direction, so their cosine is one despite different lengths. If length encodes confidence, that information disappears. Handle a zero vector before dividing by its length."
+  },
+  "nlp-04-nlp-bert-ir": {
+    "key": "nlp-03",
+    "question": "Why retrieve a short list before using a stronger text model?",
+    "answer": "An index can find a hundred candidate passages cheaply. A second model can then read each candidate together with the question and reorder them. If the relevant passage never enters the list, better ordering cannot recover it. Test retrieval and reranking separately."
+  },
+  "nlp-05": {
+    "key": "nlp-04",
+    "question": "What is the difference between an attention weight and a value?",
+    "answer": "A query represents what the current position seeks. Keys determine how strongly it matches other positions. If normalized weights are 0.75 and 0.25 and scalar values are 4 and 8, the mixed result is 3 + 2 = 5."
+  },
+  "nlp-06": {
+    "key": "nlp-05",
+    "question": "Why mask future tokens when the training sentence is already known?",
+    "answer": "To predict the word after “it is”, the model should use only the allowed prefix. A future position might already contain the target. Mask it before normalizing attention so it receives no probability and the visible weights still sum to one."
+  },
+  "nlp-07": {
+    "key": "dln-04",
+    "question": "How can you interpret a perplexity of two?",
+    "answer": "If each observed target receives probability one half, each negative log loss is ln 2. Exponentiating the mean gives two. Probabilities can vary and produce the same aggregate. Compare models only under compatible tokenization and evaluation conditions."
+  },
+  "nlp-08": {
+    "key": "nlp-07",
+    "question": "Why can two completions differ when the model weights are identical?",
+    "answer": "A decoder can sample from probabilities rather than always choosing the largest. A different first sample changes the next input and all later distributions. Fix the prompt and compare one decoding setting at a time."
+  },
+  "nlp-10": {
+    "key": "nlp-00",
+    "question": "Why is a period an unreliable sentence boundary?",
+    "answer": "In “Dr. Lee paid 3.50 today.” the periods serve three roles. One marks an abbreviation, one a decimal and one the sentence end. Test segmentation on examples from the language and document type you plan to use."
+  },
+  "nlp-90": {
+    "key": "nlp-02",
+    "question": "How much room remains for evidence in an 8,000-token shared window?",
+    "answer": "Reserve 1,000 for output, 700 for instructions and 1,300 for history and the question. That leaves 5,000 before any additional wrappers or tool definitions. Count the final formatted request and respect any separate output limit."
+  },
+  "os-01-processes-threads-scheduling": {
+    "key": "cf-18",
+    "question": "How can two programs appear to run at once on one core?",
+    "answer": "The scheduler gives one runnable thread a short turn, saves its state and restores another thread’s state. Their work overlaps in elapsed time even though the core executes one thread at a time in this model. Separate concurrency from simultaneous execution."
+  },
+  "os-02-synchronization-deadlocks": {
+    "key": "cf-20",
+    "question": "Can a program be stuck even when each shared object has a lock?",
+    "answer": "One worker holds the account lock and waits for the receipt lock. Another holds the receipt lock and waits for the account. Neither can release what the other needs. Agreeing on one acquisition order breaks that cycle."
+  },
+  "os-03-memory-virtual-memory": {
+    "key": "cf-19",
+    "question": "Does a missing address translation always mean reading a disk?",
+    "answer": "A processor can miss its small cache of recent translations while the page is already resident. Looking up the mapping may be enough. Even a page fault can allocate a fresh zero-filled page. Distinguish missing translation, missing contents and denied access."
+  },
+  "os-04-io-multiplexing-linux": {
+    "key": "cf-23",
+    "question": "What does ready to read tell a server about a socket?",
+    "answer": "A read can make progress or report an end condition. It may return only part of a message. Keep a separate buffer for each client and parse complete messages as data arrives. Readiness alone does not supply message boundaries."
+  },
+  "os-05-filesystems-storage": {
+    "key": "cf-07",
+    "question": "Why can a new file be visible before it is safe from a power cut?",
+    "answer": "The operating system can serve a recently written file from memory before storage has confirmed it. For a durable replacement, consider both file contents and the directory entry naming the file. Check which synchronization guarantees the target filesystem provides."
+  },
+  "pt-00": {
+    "key": "py-05",
+    "question": "Why does multiplying a Python list by two differ from multiplying a tensor by two?",
+    "answer": "A list containing 2 and 3 repeats its contents to give four entries. A numeric tensor multiplies each value to produce 4 and 6. Inspect the object type before assuming a symbol means elementwise arithmetic."
+  },
+  "pt-01": {
+    "key": "pt-00",
+    "question": "Can two tensors have identical numbers and still fail to add?",
+    "answer": "They can reside on different devices. Inspect each tensor’s device and element type. Moving a tensor with to can return a new tensor, so keep the returned value. Moving the model alone does not move the next input batch."
+  },
+  "pt-02": {
+    "key": "ma-12",
+    "question": "How can two arrays have the same shape and different meanings?",
+    "answer": "Reshaping rows [1, 2, 3] and [4, 5, 6] into three pairs starts with [1, 2]. Transposing starts with [1, 4]. Check a known coordinate after the operation to verify that the intended axes moved."
+  },
+  "pt-03": {
+    "key": "dln-05",
+    "question": "Why can a gradient double after computing the same loss twice?",
+    "answer": "Leaf gradients accumulate by default. Two independent forward and backward passes that each contribute three leave six unless gradients are cleared. Accumulation is useful only when the update is meant to combine both contributions."
+  },
+  "pt-04": {
+    "key": "pt-00",
+    "question": "How many batches come from ten examples at batch size four?",
+    "answer": "A dataset describes individual examples. A loader groups them. With no dropping, batch sizes are four, four and two. Dropping the final partial batch gives two batches and leaves out two examples. Count actual examples when calculating a mean."
+  },
+  "pt-05": {
+    "key": "dln-01",
+    "question": "Why create a layer once instead of rebuilding it for every prediction?",
+    "answer": "The optimizer needs stable references to the same parameters across updates. Recreating a layer inside forward can replace trained weights with fresh values. Register reusable layers as module attributes and inspect named parameters before training."
+  },
+  "pt-06": {
+    "key": "pt-03",
+    "question": "Why might the loss change even if the optimizer never steps?",
+    "answer": "Different batches and random layers can change predictions with fixed weights. Check an actual parameter before and after optimizer.step. Backward computes derivatives. The optimizer decides how those derivatives change parameters."
+  },
+  "pt-07": {
+    "key": "pt-06",
+    "question": "Why use both evaluation mode and a gradient context?",
+    "answer": "Evaluation mode changes modules such as dropout. Disabling gradient recording avoids storing work for a future backward pass. They control separate behaviors. A sensitivity analysis may need evaluation mode while still recording gradients."
+  },
+  "pt-08": {
+    "key": "pt-05",
+    "question": "Can a model produce the right predictions but resume training differently?",
+    "answer": "Restored parameters may reproduce the same predictions while missing optimizer momentum. To continue a run, also consider optimizer and scheduler state, step number, random state and data order. Distinguish a deployment artifact from a training checkpoint."
+  },
+  "pt-10": {
+    "key": "py-14",
+    "question": "What does a negative CUDA availability result mean?",
+    "answer": "It means this PyTorch process cannot currently use CUDA. It does not rule out a working CPU installation or another device backend. Check the interpreter, installed build and available hardware before changing the model."
+  },
+  "pt-90": {
+    "key": "pt-06",
+    "question": "How should two micro-batches of unequal sizes contribute to one update?",
+    "answer": "Four examples averaging two contribute eight. Two averaging eight contribute sixteen. Divide their sum by six to obtain four. The unweighted average of the two means would be five. Apply the same weighting to gradients for a per-example mean loss."
+  },
+  "py-01": {
+    "key": "-",
+    "question": "Why does print(\"2 + 3\") show a calculation instead of five?",
+    "answer": "Quotation marks tell Python to treat the characters inside as text. Remove the quotes and Python evaluates the addition before passing its result to print. Try changing just one pair of quotes and predict what you will see."
+  },
+  "py-02": {
+    "key": "py-01",
+    "question": "If x is 4 and y = x, does y change when you run x = 9?",
+    "answer": "Both names initially refer to the number 4. The last assignment changes which number x refers to. It leaves y pointing to 4. Read an assignment from the right side first."
+  },
+  "py-03": {
+    "key": "py-02",
+    "question": "Why keep a postal code like 00715 as text?",
+    "answer": "Converting the string to an integer produces 715. For counting, those extra zeros would make no difference. For a label they carry information. Decide whether arithmetic makes sense before converting a field."
+  },
+  "py-04": {
+    "key": "py-02",
+    "question": "A ticket costs less for ages under 12. Which ages should you test first?",
+    "answer": "Try 11, 12 and 13. Only 11 qualifies. Using age <= 12 accidentally discounts the twelfth birthday. Checking both neighbors helps distinguish a boundary mistake from a completely reversed rule."
+  },
+  "py-05": {
+    "key": "py-03",
+    "question": "What is the difference between names[1] and names[1:2]?",
+    "answer": "Index zero is the first item, so both select the second position. The index returns the item itself. The slice returns a list containing that item and excludes position two. With only one item, the index raises an error while the slice is empty."
+  },
+  "py-06": {
+    "key": "py-05",
+    "question": "Why does adding 2, 4 and 6 in a loop sometimes produce only 6?",
+    "answer": "Keep the running total outside the loop. Starting from zero, each addition should leave 2, then 6, then 12. Resetting the total on each pass erases the previous work. An empty input should leave the initial zero."
+  },
+  "py-07": {
+    "key": "py-04",
+    "question": "A function prints 12. Can another function multiply that result by two?",
+    "answer": "Only if the function also returns a suitable value. Printing writes output. Reaching the end without returning a value gives the caller None. Return the number first and let the caller decide whether to display it."
+  },
+  "py-08": {
+    "key": "py-07",
+    "question": "Two sessions last 25 and 35 minutes. Did the learner meet a daily goal of 50 minutes?",
+    "answer": "If the records are sessions on the same day, yes. If each entry is a separate day, neither qualifies. Decide what a single entry represents before summing minutes or counting successful days."
+  },
+  "py-09": {
+    "key": "py-06",
+    "question": "Why does a set of three visits sometimes contain only two entries?",
+    "answer": "A set stores distinct values. Visits by Ana, Ben and Ana give two names. A dictionary can keep each name as a key and count visits as its value. That preserves both the two visitors and the three visits."
+  },
+  "py-10": {
+    "key": "py-09",
+    "question": "When should you filter values before transforming them?",
+    "answer": "Suppose you want the squares of negative inputs. Filtering −2, 0 and 3 first keeps −2, which becomes 4. Squaring first loses the signs, so no resulting value can pass the negative test."
+  },
+  "py-11": {
+    "key": "py-05",
+    "question": "Can editing a copy of a seating chart change the original?",
+    "answer": "A shallow list copy creates a new outer list. Each row can still be the same inner list in both charts. Replacing a whole row affects one chart. Changing a seat inside a shared row affects both."
+  },
+  "py-12": {
+    "key": "py-07",
+    "question": "What does the word error in a traceback help you locate?",
+    "answer": "Read the last line for the exception type and message. Then look for the last relevant frame in your own code. A conversion that fails on an empty string needs a different fix from a missing name, even when both happen on the same line."
+  },
+  "py-13": {
+    "key": "py-12",
+    "question": "A file exists beside your script. Why can opening its name still fail?",
+    "answer": "An ordinary relative path starts at the working directory, which can differ from the script directory. Inspect Path.cwd() and the resolved path before changing permissions or creating a replacement file. Browser exercises use a separate filesystem."
+  },
+  "py-14": {
+    "key": "py-13",
+    "question": "Why might a library install successfully and still fail to import?",
+    "answer": "An environment is a particular interpreter and its installed packages. Compare the interpreter used by your editor with the one running the installer. Running python -m pip through the chosen interpreter helps keep them aligned."
+  },
+  "py-15": {
+    "key": "py-09",
+    "question": "Is the JSON text {\"count\":\"3\"} ready for arithmetic?",
+    "answer": "The syntax is valid. Decoding gives a dictionary whose count is text. Check that the key exists, decide whether numeric strings are permitted, and validate the range before adding. Parsing and validating answer different questions."
+  },
+  "py-16": {
+    "key": "py-15",
+    "question": "Three items cost 1.25 each. Where should rounding happen?",
+    "answer": "With a two-decimal currency, store each price as 125 minor units. Multiply by three to obtain 375 and format 3.75 for display. Discounts and taxes can create fractional minor units, so specify the rounding rule and when it applies."
+  },
+  "py-17": {
+    "key": "py-11",
+    "question": "Two counters start at zero. Why should ticking one leave the other alone?",
+    "answer": "A class describes the behavior. Each instance needs its own count. Assign the starting value to self.count during construction and update that attribute on the receiving instance. Test by alternating calls between two counters."
+  },
+  "py-18": {
+    "key": "py-17",
+    "question": "How do two records accidentally share one collection of tags?",
+    "answer": "The collection must be created separately for each instance. A dataclass field with default_factory=list calls list for each new record. Add a tag to the first and check the second stays empty. Python rejects a direct list default on a dataclass field."
+  },
+  "py-19": {
+    "key": "py-17",
+    "question": "Why pass a function into a notification service?",
+    "answer": "The service needs an operation that accepts a message. During testing you can supply a function that appends to a list. The same service can use a different sender later. Document expected inputs, return values and failure behavior."
+  },
+  "py-20": {
+    "key": "py-07",
+    "question": "How could a broken calculator pass three tests?",
+    "answer": "If every test adds zero, returning the first operand always passes. Add a case such as 2 + 3, a negative input and a boundary case. Each test should rule out a plausible mistake. Derive the expected value independently."
+  },
+  "py-21": {
+    "key": "py-11",
+    "question": "Why do two functions made by the same factory remember different numbers?",
+    "answer": "Each call to the factory creates its own local bindings. A returned inner function can keep accessing those bindings after the factory returns. This is a closure. Two functions from the same call can share a binding, while separate calls can keep independent state."
+  },
+  "py-22": {
+    "key": "py-06",
+    "question": "Can you count a generator and then loop over the same values again?",
+    "answer": "Counting by iteration consumes it. A generator pauses at each yield and resumes from that point. Once exhausted, it has no remaining values. Recreate the generator for a second pass or store the values if they fit in memory."
+  },
+  "py-23": {
+    "key": "py-21",
+    "question": "How can a timing decorator change a calculation accidentally?",
+    "answer": "A decorator replaces a function with a wrapper. A wrapper may call the original successfully and still discard its answer. Forward positional and named arguments, return the original result and test the decorated function against the undecorated one."
+  },
+  "py-24": {
+    "key": "py-09",
+    "question": "A log line contains ERROR: host:port unavailable. Which colon separates the level?",
+    "answer": "Split once at the first colon. The level is ERROR and the rest remains the message. Validate that a separator exists before increasing any counter. Track malformed lines separately so missing data does not look like a quiet service."
+  },
+  "py-25": {
+    "key": "py-12",
+    "question": "If opening a resource fails, can you rely on the with block to clean up?",
+    "answer": "Python calls the exit method after a successful entry. If entry itself fails halfway through setup, the entry code must release anything it already acquired. Test failures during setup separately from exceptions inside the block."
+  },
+  "py-26": {
+    "key": "py-07",
+    "question": "Why does remembering past results help a recursive calculation?",
+    "answer": "If two branches ask for the same smaller input, a cache lets the second reuse the first result. This saves repeated computation but still stores results and uses a call stack. Start with a stopping case before adding caching."
+  },
+  "py-27": {
+    "key": "py-09",
+    "question": "How many pairs does a full duplicate scan inspect for five distinct values?",
+    "answer": "Compare the first with four later values, then three, two and one. That gives ten comparisons. A set of earlier values trades extra memory for fast average membership checks. Include the cost of building the set in a fair timing comparison."
+  },
+  "py-28": {
+    "key": "py-22",
+    "question": "Why can two people browse the same collection without moving each other’s position?",
+    "answer": "An iterable can give each caller a separate iterator. The iterator holds the current position. If the collection instead returns the very same iterator every time, the callers consume a shared stream. Test by alternating next calls."
+  },
+  "py-29": {
+    "key": "py-22",
+    "question": "Do two one-second waits always finish in about one second?",
+    "answer": "Awaiting the first before starting the second takes about two seconds. Scheduling both together allows their waiting periods to overlap. Blocking the event loop prevents that overlap. Compare elapsed time with the sum of individual waits."
+  },
+  "py-30": {
+    "key": "py-29",
+    "question": "What does a limit of three mean when ten tasks start together?",
+    "answer": "All ten can exist, but only three can hold permits from the same semaphore simultaneously. The others wait. Place the expensive operation inside the protected block. A semaphore alone does not limit the number of waiting tasks in memory."
+  },
+  "py-31": {
+    "key": "py-30",
+    "question": "A request times out. Does that mean the server did nothing?",
+    "answer": "The server may have finished while the reply was delayed. A retry should be safe to repeat or use a stable operation identifier. Distinguish temporary errors from invalid input and cap both attempts and total waiting time."
+  },
+  "py-32": {
+    "key": "py-31",
+    "question": "If three keys return a value, a missing record and a timeout, how should the caller tell them apart?",
+    "answer": "Represent each result with the requested key and an explicit status. A missing record can be a valid lookup result. A timeout means the answer is unknown. Test that one slow key does not erase successful results from the same batch."
+  },
+  "rag-exp-01-ingestion-parsing": {
+    "key": "da-02",
+    "question": "How can a correct sentence become misleading after splitting a document?",
+    "answer": "A table row can lose its column heading and units. A price of 20 then has no currency or billing period. Preserve headings, page locations and source versions so a retrieved passage is understandable and traceable."
+  },
+  "rag-exp-02-vector-db-internals": {
+    "key": "nlp-04",
+    "question": "How do you measure what a faster approximate search leaves out?",
+    "answer": "Use the same queries, distance rule, corpus and permissions for an exact baseline. If eight of the exact top ten appear in the approximate ten, recall at ten is 0.8 for that query. Repeat across representative queries and compare latency."
+  },
+  "rag-exp-03-query-transformation": {
+    "key": "nlp-03",
+    "question": "When can rewriting a search query change the answer?",
+    "answer": "A follow-up such as “What about 2025?” needs its earlier subject. A rewrite can restore that subject but accidentally drop a restriction such as “excluding renewals.” Compare dates, entities and exclusions with the original before trusting the retrieved evidence."
+  },
+  "rag-exp-04-graphrag-multimodal": {
+    "key": "cv-05",
+    "question": "Would a company-wide trend and a table entry need the same retrieval method?",
+    "answer": "A trend across many reports may need synthesis across groups of related entities. A specific table entry may require the original page layout. Test broad coverage and exact extraction separately and keep a route back to the source pages."
+  },
+  "rag-exp-05-rag-security-perf": {
+    "key": "swe-05",
+    "question": "Why is the question alone an unsafe cache key for private answers?",
+    "answer": "Two teams may ask the same question about different private contracts. The application must enforce access before serving cached or retrieved data. Scope reuse to the authorized context and invalidate entries when access or document versions change."
+  },
+  "ragas-01-core-metrics": {
+    "key": "nlp-04",
+    "question": "Can a true sentence still lack support?",
+    "answer": "The retrieved policy says delivery takes five days. An answer repeats this and adds that delivery is free. Only one of two claims follows from the passage. Even if shipping really is free, a reader relying on this evidence cannot verify it."
+  },
+  "ragas-02-synthetic-testset": {
+    "key": "ragas-01-core-metrics",
+    "question": "How can a generated test teach the wrong rule?",
+    "answer": "A manual offers refunds within 14 days for unopened goods. A generated answer drops “unopened.” Try an opened item on day three. The shortcut now gives the wrong advice. Preserve both conditions in the reference and add this boundary case."
+  },
+  "ragas-03-agentic-evals": {
+    "key": "ragas-01-core-metrics",
+    "question": "What does a successful conversation prove?",
+    "answer": "An assistant says “booked” after finding a table. Trace the calls. Search returned availability, but there was no reservation. Check for an actual booking with the right date, party and customer, then check that exactly one exists."
+  },
+  "ragas-04-production-evals-cicd": {
+    "key": "ragas-02-synthetic-testset",
+    "question": "How could a higher average hide a regression?",
+    "answer": "A new prompt fixes eight easy questions and breaks two important refund cases. Across 100 equally weighted cases the net gain is six percentage points. Compare the same cases in pairs and inspect failures by category before deciding to release."
+  },
+  "sd-01-request-lifecycle": {
+    "key": "cf-23",
+    "question": "Which delay is on the user’s path?",
+    "answer": "A request spends 10 ms at a gateway, then waits for parallel lookups of 30 and 80 ms. If both are required, it takes about 90 ms. Cutting the shorter branch in half changes nothing until the longer branch also improves."
+  },
+  "sd-02-load-balancing-caching": {
+    "key": "sd-01-request-lifecycle",
+    "question": "What if a hundred readers miss at once?",
+    "answer": "An expired price triggers 100 identical lookups. Have the first caller start a refresh and let the others await its result. That can turn 100 database reads into one within the coordinating group. Give waiters a timeout in case the refresh fails."
+  },
+  "sd-03-queues-outbox-reliability": {
+    "key": "py-09",
+    "question": "Why keep a record of a message before sending it?",
+    "answer": "An order commits and the process stops before notifying shipping. Save an event beside the order in one transaction. A separate sender can find it after restart. If sending succeeds twice, the receiver should recognize the same event identifier."
+  },
+  "sd-04-distributed-consensus-cap": {
+    "key": "cf-30",
+    "question": "Why does a majority matter?",
+    "answer": "In a fixed group of five, any two groups of three overlap because six distinct members are unavailable. A split into groups of three and two leaves only one side able to form a majority. The protocol still needs rules for what each member accepts."
+  },
+  "sd-05-real-world-case-studies": {
+    "key": "sd-02-load-balancing-caching",
+    "question": "Who pays the cost of building a feed?",
+    "answer": "Copy one post to 100 follower inboxes and you do 100 writes before anyone reads it. With a million followers, the same strategy creates a million writes. Compare this with assembling popular posts at read time using actual reader activity."
+  },
+  "sd-case-06-notification-system": {
+    "key": "sd-03-queues-outbox-reliability",
+    "question": "Why check preferences a second time?",
+    "answer": "A promotion is queued at noon. At 12:01 the recipient opts out. At 12:05 the sender retries. A decision captured at noon is stale. Check the current channel preference close to dispatch and distinguish a suppressed message from a delivery failure."
+  },
+  "sd-case-07-file-storage": {
+    "key": "py-09",
+    "question": "How can two stored chunks represent three positions?",
+    "answer": "Split a file into A, B, A. Keep one copy of each distinct chunk and an ordered list of all three references. Reading a set of unique names would produce only two chunks. The repeated reference is part of the original file."
+  },
+  "sd-case-08-ai-agent-platform": {
+    "key": "lc-02-langgraph-state-cycles",
+    "question": "Why reserve a budget before starting parallel calls?",
+    "answer": "Two workers each see ten credits left and each plans to spend seven. Separate checks allow fourteen credits of work. Reserve seven in one indivisible update. The second worker sees three remaining and must choose a cheaper action or stop."
+  },
+  "se-01-sdlc-requirements-agile": {
+    "key": "swe-05",
+    "question": "How can a feature request become an engineering decision?",
+    "answer": "Start with a reader who wants to find a book before leaving home. Specify how recent the availability data must be. A cache shortens response time but may show an earlier stock count. Test both speed and freshness against the agreed rule."
+  },
+  "se-02-solid-design-patterns": {
+    "key": "py-19",
+    "question": "Can two implementations accept the same arguments and still be incompatible?",
+    "answer": "A price quote should calculate a total without charging the customer. An implementation that charges during the quote violates that expectation even if the return type matches. Test observable promises as well as method names and types."
+  },
+  "se-03-testing-cicd-devops": {
+    "key": "swe-13",
+    "question": "Why test a change before and after combining it with other work?",
+    "answer": "Two changes can pass separately while disagreeing about a field name. Run the combined version through an integration test. Build an identifiable artifact from the verified revision so later environments run the same code."
+  },
+  "se-04-backend-security-observability": {
+    "key": "swe-05",
+    "question": "If a user is signed in, can they read any invoice number they enter?",
+    "answer": "Signing in identifies the caller. The server must still check whether that caller may read this particular invoice. Record the request outcome and a trace identifier for diagnosis without logging private invoice contents."
+  },
+  "se-api-01-rest-graphql-grpc": {
+    "key": "cf-27",
+    "question": "A client loses the reply to a create request. Should it create the same order again?",
+    "answer": "The original operation might have committed. Give the logical request a stable identifier and let the service return the recorded outcome for an authorized retry. The API contract should explain duplicate handling, conflicts and how long the identifier is retained."
+  },
+  "se-ddd-01-architecture-ddd": {
+    "key": "swe-10",
+    "question": "Which operations should stay together when a system is divided into services?",
+    "answer": "Suppose stock must never fall below zero. Availability checks and reservation updates need a consistent owner. Put that rule behind one operation. Separate unrelated work such as notification delivery when it can safely happen after the reservation commits."
+  },
+  "swe-01": {
+    "key": "-",
+    "question": "How can code pass every test and still build the wrong product?",
+    "answer": "A team builds a booking form for one passenger. Every field works, but families need to reserve seats together. The tests verified an incomplete requirement. Walk through a real booking with users before deciding which behavior to automate."
+  },
+  "swe-02": {
+    "key": "swe-01",
+    "question": "How does the V-model change when you think about testing?",
+    "answer": "While specifying a user need, decide how a user will demonstrate acceptance. While designing a component, decide how to check that component. The paired activities explain the V shape. Running tests later does not require postponing their design."
+  },
+  "swe-03": {
+    "key": "swe-02",
+    "question": "Why might a team build a disposable prototype before a useful feature?",
+    "answer": "Suppose the largest uncertainty is whether a scanner reads damaged labels. A small trial on real samples can disprove the design before a full app exists. A risk-driven cycle chooses its next experiment by the uncertainty it can reduce."
+  },
+  "swe-04": {
+    "key": "swe-01",
+    "question": "A team starts ten tasks and finishes one. What should the board reveal?",
+    "answer": "Suppose six tasks wait for review. Starting more work increases the queue. A work-in-progress limit makes that blockage visible and encourages teammates to finish existing work. Measure how long items wait before increasing the limit."
+  },
+  "swe-05": {
+    "key": "swe-01",
+    "question": "How do you turn a fast search into a testable requirement?",
+    "answer": "Specify the operation, workload and threshold. For example, at 100 requests per second, at least 95 of every 100 searches should finish within 300 milliseconds during the test. State whether errors count as failures and where the clock starts."
+  },
+  "swe-06": {
+    "key": "swe-05",
+    "question": "What separates a user story from its acceptance criteria?",
+    "answer": "A shopper wants to cancel a pending order to avoid an unwanted delivery. A criterion describes a specific observable outcome. Given a pending order, cancellation changes its status and releases its reservation. Specify what happens after dispatch separately."
+  },
+  "swe-07": {
+    "key": "swe-06",
+    "question": "Why link a requirement to more than one test?",
+    "answer": "A cancellation rule can allow pending orders and reject dispatched ones. A single link proves a test exists but says little about which behaviors it covers. Connect both outcomes and revisit them when the rule changes."
+  },
+  "swe-08": {
+    "key": "ma-20",
+    "question": "A 10% chance of losing 50,000 has the same expected cost as a certain loss of 5,000. Are they equivalent?",
+    "answer": "Multiplication gives 5,000 for each expected loss. The first can still exceed a team’s entire cash reserve. Consider the largest credible impact and the cost of mitigation alongside the average."
+  },
+  "swe-09": {
+    "key": "py-07",
+    "question": "Should invoice calculations and email delivery share one function?",
+    "answer": "A tax change should affect the calculation without changing the mail sender. Give the calculation a clear input and output. Keep delivery separate so retrying an email does not accidentally recalculate an old invoice."
+  },
+  "swe-10": {
+    "key": "swe-09",
+    "question": "How can a checkout rule survive a switch of payment providers?",
+    "answer": "Define the operation the checkout needs, including what a decline means. Write an adapter that translates each provider’s response into that contract. A test adapter can then exercise declines without making a payment."
+  },
+  "swe-11": {
+    "key": "py-19",
+    "question": "When is a sequence diagram more helpful than a class diagram?",
+    "answer": "To decide who receives a timeout first, follow requests and replies down a timeline. To decide which class holds an order’s items, inspect the structural relationships. Sketch the smallest diagram that answers the design question."
+  },
+  "swe-12": {
+    "key": "swe-09",
+    "question": "How can extracting a function accidentally change behavior?",
+    "answer": "A calculation that rounds each line can produce a different total if moved after summation. Capture examples near rounding boundaries first. A refactor preserves observable behavior, including failures and side effects that callers rely on."
+  },
+  "swe-13": {
+    "key": "py-20",
+    "question": "Which test would detect two parts disagreeing about units?",
+    "answer": "The producer returns 500 milliseconds and the consumer interprets 500 seconds. Each may pass a test with its own assumptions. An integration test that sends a known delay across the real boundary exposes the disagreement."
+  },
+  "swe-14": {
+    "key": "swe-13",
+    "question": "Why test both 17 and 18 when the minimum age is 18?",
+    "answer": "The pair checks both sides of the boundary. A mistaken greater-than test rejects 18 while an overly permissive rule accepts 17. Add a value well inside the valid interval to guard against a rule that accepts only 18."
+  },
+  "swe-15": {
+    "key": "swe-12",
+    "question": "Is changing a library version always preventive maintenance?",
+    "answer": "The purpose matters. A change to remain compatible with an updated platform is adaptive. A change to reduce a future failure risk can be preventive. Record why the change was needed before classifying the work."
+  },
+  "swe-16": {
+    "key": "swe-13",
+    "question": "Why can two installations with the same source code behave differently?",
+    "answer": "The dependency versions, configuration or built files may differ. Record the source revision, lock dependencies and identify the exact built artifact. Promote that artifact through testing and release so the tested binary is the one deployed."
+  },
+  "tf-00": {
+    "key": "py-05",
+    "question": "What does a tensor add to a list of measurements?",
+    "answer": "A tensor groups values under a shared element type and a defined arrangement of axes. Two days with three readings each give shape (2, 3). Label the axes before calculating so you know whether an average describes a day or a time slot."
+  },
+  "tf-01": {
+    "key": "tf-00",
+    "question": "Does a tensor with shape (1, 4) have rank one?",
+    "answer": "It has two axes, even though the first has length one. A vector shaped (4,) has one axis. Both hold four values but can interact differently with later operations. Inspect both shape and element type."
+  },
+  "tf-02": {
+    "key": "tf-01",
+    "question": "Why does subtracting a vector from a column sometimes produce a square?",
+    "answer": "Compare shapes from the right. A column (3, 1) and a vector (3,) behave like (3, 1) and (1, 3). Each expands along a different axis. The result holds nine pairwise differences. Align both shapes for three paired differences."
+  },
+  "tf-03": {
+    "key": "ma-26",
+    "question": "How is a missing gradient different from a zero gradient?",
+    "answer": "For a watched x, the derivative of x² at zero exists and equals zero. A result computed without using x has no recorded route back to it. GradientTape normally returns None in that case. Inspect the operations recorded inside the tape."
+  },
+  "tf-04": {
+    "key": "tf-00",
+    "question": "Should shuffling happen before or after pairing inputs with labels?",
+    "answer": "Create each input and label as a single example first. Shuffling then moves whole pairs. Independent shuffles can assign the right answer to a different input. Inspect a few examples after the final transformation."
+  },
+  "tf-05": {
+    "key": "dln-01",
+    "question": "How many trainable numbers does a Dense layer need for three inputs and four outputs?",
+    "answer": "Each output has three weights and, by default, one bias. Four outputs require 12 weights plus four biases. The same sixteen numbers process the next batch. The batch dimension does not enter this parameter count."
+  },
+  "tf-06": {
+    "key": "tf-05",
+    "question": "What actually changes when fit starts?",
+    "answer": "Compile selects the training rules, including the loss and optimizer. Fit supplies batches, computes prediction errors and applies updates to trainable weights. A reported metric can measure a different quantity from the one being minimized."
+  },
+  "tf-07": {
+    "key": "dln-03",
+    "question": "Why does the usual binary cutoff depend on whether the model returns logits?",
+    "answer": "A sigmoid maps a score of zero to probability 0.5. For a 0.5 probability rule, compare raw logits to zero. If the model already applies sigmoid, compare its probabilities to 0.5 and configure the loss accordingly."
+  },
+  "tf-08": {
+    "key": "tf-06",
+    "question": "What should you compare after saving a model?",
+    "answer": "Keep a small fixed input and the expected predictions from inference mode. Reload in a fresh process and compare shape, class order and numerical values with a tolerance. A matching file name alone cannot verify preprocessing or outputs."
+  },
+  "tf-10": {
+    "key": "py-14",
+    "question": "Why test a single operation before installing a whole project?",
+    "answer": "A tiny tensor addition checks whether the selected interpreter can import TensorFlow and execute an operation. Print the package version and visible devices separately. Successful CPU arithmetic alone cannot confirm accelerator use."
+  },
+  "tf-90": {
+    "key": "tf-04",
+    "question": "Can preparing the next batch early double throughput?",
+    "answer": "If preparation takes 30 milliseconds and computation takes 50, a serial step takes 80. With ideal overlap later steps take about 50. The steady speedup is 80 divided by 50, or 1.6. Measure after warm-up and include both stages."
+  }
+}

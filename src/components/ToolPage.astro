@@ -1,0 +1,14 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Section from './Section.astro';
+import StudyLinks from './StudyLinks.astro';
+const { title, subtitle, kind = 'learning', label = 'Study tools' } = Astro.props;
+---
+
+<Shell title={title} description={subtitle}>
+  <Section kind={kind} label={label} title={title} subtitle={subtitle} />
+  <div class="wrap zone toolbox">
+    <StudyLinks />
+    <slot />
+  </div>
+</Shell>

@@ -1,0 +1,191 @@
+---
+import {
+  Layers,
+  CodeXml,
+  Briefcase,
+  History,
+  BookOpen,
+  Route,
+  FlaskConical,
+  Lightbulb,
+  GraduationCap,
+} from 'lucide-react';
+const icons = {
+  cards: Layers,
+  code: CodeXml,
+  career: Briefcase,
+  review: History,
+  library: BookOpen,
+  roadmaps: Route,
+  labs: FlaskConical,
+  advice: Lightbulb,
+  learning: GraduationCap,
+};
+interface Props {
+  kind: keyof typeof icons;
+  title: string;
+  subtitle: string;
+  label: string;
+}
+const { kind, title, subtitle, label } = Astro.props;
+const Icon = icons[kind];
+---
+
+<div class="section-top">
+  <div class="wrap row">
+    <div>
+      <div class="eyebrow">
+        <Icon size={18} />
+        {label}
+      </div>
+      <h1>
+        {title}
+        <span>.</span>
+      </h1>
+      <p>{subtitle}</p>
+    </div>
+    <svg
+      class="motif"
+      viewBox="0 0 292 156"
+      fill="none"
+      stroke="#182958"
+      stroke-width="2.4"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+      aria-hidden="true"
+    >
+      <defs>
+        <pattern id="specks" width="15" height="15" patternUnits="userSpaceOnUse">
+          <circle cx="3" cy="3" r="1" fill="#96adde" stroke="none" />
+        </pattern>
+      </defs>
+      <ellipse cx="148" cy="78" rx="139" ry="76" stroke="none" fill="url(#specks)" />
+      <ellipse
+        cx="146"
+        cy="82"
+        rx="131"
+        ry="35"
+        transform="rotate(-14 146 82)"
+        stroke-dasharray="5 6"
+        stroke-width="1.4"
+        stroke="#697eb4"
+      />
+      <path
+        d="M41 33q13 0 13-13 0 13 13 13-13 0-13 13 0-13-13-13M230 115q9 0 9-11 0 11 9 11-9 0-9 10 0-10-9-10"
+        fill="#ffd04b"
+      />
+      <circle cx="262" cy="68" r="5" fill="#57dcbc" />
+      <circle cx="78" cy="131" r="4" fill="#9c83ff" />
+      {kind === 'cards' && (
+        <g>
+          <rect
+            x="77"
+            y="34"
+            width="126"
+            height="85"
+            rx="10"
+            fill="#a58aff"
+            transform="rotate(-17 140 76)"
+          />
+          <rect
+            x="86"
+            y="34"
+            width="126"
+            height="85"
+            rx="10"
+            fill="#7ce6cb"
+            transform="rotate(-4 149 76)"
+          />
+          <g transform="rotate(10 159 82)">
+            <rect x="97" y="41" width="126" height="85" rx="10" fill="#fff" />
+            <path d="M113 62h53M113 74h32M113 98h43" />
+            <circle cx="193" cy="92" r="20" fill="#507bff" />
+            <path d="m184 91 7 8 12-15" stroke="white" stroke-width="5" />
+          </g>
+        </g>
+      )}
+      {kind === 'code' && (
+        <g transform="rotate(-7 146 78)">
+          <rect x="78" y="33" width="152" height="106" rx="12" fill="#7ce6cb" />
+          <rect x="70" y="24" width="152" height="106" rx="12" fill="#fff" />
+          <path d="M70 49V36Q70 24 82 24H210Q222 24 222 36V49Z" fill="#507bff" />
+          <path stroke="#fff" stroke-width="5" d="M84 37h1m11 0h1m11 0h1" />
+          <path d="m121 70-21 19 21 19m49-38 21 19-21 19m-16-45-17 50" stroke-width="7" />
+        </g>
+      )}
+      {kind === 'career' && (
+        <g transform="rotate(-7 146 78)">
+          <rect x="120" y="21" width="52" height="36" rx="8" stroke-width="8" />
+          <rect x="73" y="43" width="146" height="91" rx="10" fill="#507bff" />
+          <path d="M73 79V53Q73 43 83 43H209Q219 43 219 53V79L146 98Z" fill="#7ce6cb" />
+          <rect x="134" y="80" width="24" height="24" rx="5" fill="#ffd04b" />
+        </g>
+      )}
+      {kind === 'review' && (
+        <g>
+          <circle cx="153" cy="80" r="59" fill="#507bff" />
+          <circle cx="144" cy="75" r="58" fill="#fff" />
+          <circle cx="144" cy="75" r="49" fill="#7ce6cb" />
+          <path d="M144 43v32l23 12" stroke-width="6" />
+          <circle cx="144" cy="75" r="5" fill="#ffd04b" />
+        </g>
+      )}
+      {kind === 'library' &&
+        ['#a58aff', '#7ce6cb', '#507bff'].map((color, i) => (
+          <g transform={`translate(${139 + (i % 2) * 15} ${91 - i * 26})`}>
+            <path d="M-64 7v16l52 28 80-29V4L12-21Z" fill={color} />
+            <path d="M-64 7l52 27L68 4 13-21Z" fill={color} />
+            <path d="M-12 38l76-28v8l-76 28Z" fill="#fff" />
+            <path d="M-54 18l15 7" stroke="white" />
+          </g>
+        ))}
+      {kind === 'roadmaps' && (
+        <g>
+          <path d="m59 58 51-16 60 16 50-16 8 71-51 17-60-17-51 16Z" fill="#9aedd7" />
+          <path d="m110 42 7 71 60 17-7-72Z" fill="#fff" />
+          <path
+            d="M83 101C91 61 124 74 139 93S193 86 195 73"
+            stroke-dasharray="5 5"
+            stroke="#3656cb"
+            stroke-width="3"
+          />
+          <circle cx="83" cy="101" r="6" fill="#ffc848" />
+          <path d="M195 77Q148 21 195 16Q242 21 195 77Z" fill="#4e7aff" />
+          <circle cx="195" cy="38" r="9" fill="white" />
+        </g>
+      )}
+      {kind === 'labs' && (
+        <g>
+          <path d="M125 25h43v12h-7v33l37 50q8 14-9 14h-86q-17 0-9-14l37-50V37h-6Z" fill="white" />
+          <path d="M118 88q16-10 28-2t29 2l23 32q8 14-9 14h-86q-17 0-9-14Z" fill="#78e2cc" />
+          <circle cx="132" cy="107" r="7" fill="#fff" />
+          <circle cx="159" cy="116" r="5" fill="#fff" />
+          <circle cx="145" cy="68" r="5" fill="#477bff" />
+          <circle cx="200" cy="50" r="12" fill="#b598ff" />
+          <circle cx="94" cy="70" r="9" fill="#ffcc46" />
+        </g>
+      )}
+      {kind === 'advice' && (
+        <g>
+          <path d="M125 107c0-18-22-20-22-51a43 42 0 0 1 86 0c0 31-22 33-22 51Z" fill="#ffda61" />
+          <path d="m139 107-9-50 16 14 15-14-8 50M89 53H73m146 0h-16m-111-24-11-9m118 9 10-10" />
+          <path d="M125 107h42v19l-13 12h-16l-13-12Z" fill="#6287ff" />
+          <path d="M125 116h42M128 127h36" />
+        </g>
+      )}
+      {kind === 'learning' && (
+        <g transform="rotate(-8 145 75)">
+          <rect x="105" y="25" width="103" height="117" rx="12" fill="#917cff" />
+          <rect x="88" y="15" width="105" height="117" rx="12" fill="#fff" />
+          {[0, 1, 2].map((n) => (
+            <g transform={'translate(105 ' + (42 + n * 30) + ')'}>
+              <circle r="9" fill={n === 2 ? 'white' : '#7ce6cb'} />
+              {n !== 2 && <path d="m-4 0 3 3 5-6" />}
+              <path d="M20 0h46" stroke="#5179f1" stroke-width="5" />
+            </g>
+          ))}
+        </g>
+      )}
+    </svg>
+  </div>
+</div>

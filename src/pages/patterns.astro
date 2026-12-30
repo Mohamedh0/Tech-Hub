@@ -1,0 +1,78 @@
+---
+import ToolPage from '../components/ToolPage.astro';
+import { patterns } from '../../.generated/catalog.json';
+import { Copy, ChevronDown } from 'lucide-react';
+---
+
+<ToolPage
+  title="Coding patterns"
+  label={patterns.length + ' Python templates'}
+  kind="code"
+  subtitle="Start with the clues in a problem, then inspect the algorithm and its complexity."
+>
+  <div class="pattern-tools">
+    <input type="search" placeholder="Search patterns and clues" aria-label="Search patterns" />
+    <select aria-label="Category">
+      <option value="">All categories</option>
+      {[...new Set(patterns.map((p) => p.cat))].map((c) => (
+        <option>{c}</option>
+      ))}
+    </select>
+  </div>
+  {patterns.map((p, i) => (
+    <details class="tool-fold" id={'pattern-' + i} data-cat={p.cat} open={i === 0}>
+      <summary>
+        <span>
+          <small>{p.cat}</small>
+          {p.name}
+        </span>
+        <ChevronDown size={18} />
+      </summary>
+      <p>{p.clues}</p>
+      <div class="row">
+        <b>{p.complexity}</b>
+        <button class="secondary">
+          <Copy size={15} />
+          Copy code
+        </button>
+      </div>
+      <pre><code>{p.code}</code></pre>
+    </details>
+  ))}
+  <p hidden id="no-match">
+    No matching patterns. Try a different search or category.
+  </p>
+</ToolPage>
+<script>
+  const input = document.querySelector<HTMLInputElement>('.pattern-tools input')!,
+    select = document.querySelector<HTMLSelectElement>('.pattern-tools select')!,
+    rows = [...document.querySelectorAll<HTMLDetailsElement>('.tool-fold')];
+  input.oninput = select.onchange = () => {
+    for (const r of rows)
+      r.hidden = !!(
+        (select.value && select.value !== r.dataset.cat) ||
+        !r.textContent!.toLowerCase().includes(input.value.trim().toLowerCase())
+      );
+    document.getElementById('no-match')!.hidden = rows.some((r) => !r.hidden);
+  };
+  rows.forEach((row) => {
+    const b = row.querySelector('button')!;
+    b.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(row.querySelector('code')!.textContent!);
+        b.textContent = 'Copied';
+      } catch {
+        b.textContent = 'Select code to copy';
+      }
+    };
+  });
+  function open() {
+    const row = rows.find((r) => r.id === location.hash.slice(1));
+    if (row) {
+      row.open = true;
+      row.scrollIntoView();
+    }
+  }
+  open();
+  addEventListener('hashchange', open);
+</script>

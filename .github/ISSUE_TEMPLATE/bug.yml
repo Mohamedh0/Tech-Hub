@@ -1,0 +1,25 @@
+name: Website bug
+description: Report a navigation, accessibility, lab or display problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Remove personal notes and credentials from examples and screenshots. See SECURITY.md for sensitive reports.
+  - type: input
+    id: location
+    attributes:
+      label: Affected page and browser or device
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true

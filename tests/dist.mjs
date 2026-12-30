@@ -49,6 +49,17 @@ for (const [from, ref] of refs) {
 }
 console.log(ids.size, 'HTML files,', refs.length, 'references under', base);
 assert(ids.has('404.html') && ids.has('index.html'), 'Missing error or home page');
+for (const asset of [
+  'runtime/vendor/mermaid-11.17.2/dist/mermaid.min.js',
+  'runtime/vendor/mermaid-11.17.2/LICENSE.txt',
+  'runtime/js/python-runtime.js',
+  'runtime/js/sqlite-runtime.js',
+  'runtime/js/python-runner.js',
+  'runtime/js/course-labs.js',
+  'visuals.js',
+]) {
+  assert(files.has(asset) && read(asset).length > 0, 'Missing dynamic asset ' + asset);
+}
 assert(ids.size >= 300);
 if (errors.size) {
   console.error([...errors].slice(0, 20), errors.size, 'issues');

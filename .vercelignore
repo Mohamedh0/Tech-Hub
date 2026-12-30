@@ -2,7 +2,7 @@ node_modules
 .astro
 .assets
 .generated
-dist
+/dist/
 .git
 .github
 .env*
